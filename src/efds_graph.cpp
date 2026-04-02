@@ -53,7 +53,7 @@ efds_graph::schedule() {
 				printf("actor %d is invoked\n", i);		
 		}
 		//todo print result to file
-		cout << "%d " << endl;
+		printf("%d %s\n", i, actors[i]->result);
 	} while (progress);
 	/* Terminate FIFO*/
     /*
