@@ -22,7 +22,9 @@ MARYLAND HAS NO OBLIGATION TO PROVIDE MAINTENANCE, SUPPORT, UPDATES,
 ENHANCEMENTS, OR MODIFICATIONS.
 ----------------------------------------------------------------------------
 
-FIXME: Enter a brief description of the test here
+Testing image from testing/face/...
+input.txt contains:
+number of images to be tested
+name of the image file to be tested (e.g., 0001.txt)
 
 @author Team 06.
-

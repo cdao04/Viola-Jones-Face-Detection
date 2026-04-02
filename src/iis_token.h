@@ -16,6 +16,3 @@ typedef struct {
 } iis_token;
 
 #endif
-
-
-

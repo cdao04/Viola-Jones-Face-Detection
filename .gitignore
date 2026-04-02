@@ -1,0 +1,15 @@
+# macOS junk
+.DS_Store
+
+# build outputs
+build/
+project-dataset/
+
+# compiled files
+*.o
+*.out
+*.exe
+
+# editor files
+.vscode/
+.idea/

@@ -1,0 +1,5 @@
+Very simple test to check file input functionality.
+At this point, we don't care about classifier invoke functionality, 
+so we will just use a dummy classifier that always returns the same label.
+The main test is to check for any errors in the file input process, 
+and to ensure that the correct number of samples are read from the file.
