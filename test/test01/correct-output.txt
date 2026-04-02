@@ -1,2 +1,1 @@
-[FIXME: insert correct output here,
-this is just a placeholder]
+face

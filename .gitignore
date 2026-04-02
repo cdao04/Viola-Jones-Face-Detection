@@ -1,0 +1,16 @@
+# macOS junk
+.DS_Store
+
+# build and testing folders
+build/
+project-dataset/
+training/data/
+
+# compiled files
+*.o
+*.out
+*.exe
+
+# editor files
+.vscode/
+.idea/
