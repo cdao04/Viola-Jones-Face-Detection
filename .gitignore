@@ -1,9 +1,10 @@
 # macOS junk
 .DS_Store
 
-# build outputs
+# build and testing folders
 build/
 project-dataset/
+training/data/
 
 # compiled files
 *.o
