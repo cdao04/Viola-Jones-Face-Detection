@@ -1,1 +1,58 @@
-# from the data from the algorithm and the strong classifier, format the config file that the detection system inputs to each classifier 
+#ifndef CONFIG.H
+#define CONFIG.H
+
+#include "adaboost.h"
+
+/*
+
+    formatting of the StrongClassifier into a plaintext configuration file
+    each EFDS classifier actor reads one during the configure mode
+    filename convention: classifier_[index].cfg
+
+    file format:
+
+    feature type    <type>
+    x               <x>
+    y               <y>
+    w               <w>
+    h               <h>
+    threshold       <t>
+    polarity        <p>
+    weight          <w>
+
+    the interface between the training module and the EFDS
+*/
+
+/* write_config()
+
+    writes one config file as needed for a classifier
+
+    inputs:
+        wc              : weak classifier to format to
+        index           : classifier's position in cascade chain
+        directory       : path to write the config file to
+
+    returns:
+        0 on success, -1 on error
+*/
+
+int write_config(const WeakClassifier& wc, int index, const char* directory);
+
+/* read_config()
+
+    parses a config file back to a WeakClassifier 
+    
+    inputs:
+        config_path     : path to config file
+
+    output:
+        wc              : weak classifier
+
+    returns:
+        0 on success, -1 on error
+*/
+
+int read_config(const char* config_path, WeakClassifier& wc);
+
+#endif
+
