@@ -14,6 +14,11 @@ struct image_subwindow {
 	int height;				// number of rows
 	unsigned char* data;	// pointer to grayscale pixel data
 
+
+	/* Could add data ownership here or incorporate in actor */
+
+
+
 	// Constructor
 	image_subwindow(int w, int h, unsigned char* d)
 		: width(w), height(h), data(d) {}
