@@ -1,5 +1,5 @@
-#ifndef ADABOOST.H
-#define ADABOOST.H
+#ifndef ADABOOST_H
+#define ADABOOST_H
 
 #include <vector>
 #include "data_selection.h"
