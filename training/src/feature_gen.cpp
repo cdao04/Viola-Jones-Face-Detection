@@ -29,14 +29,29 @@ void feature_pool(std::vector<HaarFeature>& pool) {
 					//For each feature type it falls under, create new feature
 					
 					//if 2-rectangle horizontal...
+					if (w % 2 == 0) {
+						pool.push_back({0, x, y, w, h});					
+					}
 
 					//if 2-rectangle vertical...
+					if (h % 2 == 0) {
+						pool.push_back({1, x, y, w, h});
+					}	
 
 					//if 3-rectangle horizontal...
+					if (w % 3 == 0) {
+						pool.push_back({2, x, y, w, h});
+					}
 
 					//if 3-rectangle vertical...
+					if (h % 3 == 0 {
+						pool.push_back({3, x, y, w, h});
+					}
 
 					//if 4-rectangle...
+					if (w % 2 == 0 && h % 2 == 0) {
+						pool.push_back({4, x, y, w, h});
+					}
 				}
 			}
 		}
@@ -44,5 +59,64 @@ void feature_pool(std::vector<HaarFeature>& pool) {
 }
 
 int feature_evaluate(const HaarFeature& feature, const int* ii) {
-	return 0;
+        int x = feature.x;
+        int y = feature.y;
+        int w = feature.w;
+        int h = feature.h;
+
+	auto sum_portion(int x1, int y1, int x2, int y2) { //Used to find sum of feature portions
+		int sum = 0;
+		for (int y = y1; y < y2; y++) {
+			for (int x = x1; x < x2; x++) {
+				sum += ii[y1 * IMG_WIDTH + x1]; //Unsure if correct summing method
+			}
+		}
+		return sum;
+	}
+	switch feature.type {
+		case 0: {//2-rectangle horizontal
+			width_split = w / 2;
+			left = sum_portion(x, y, x+width_split, y+h);
+			right = sum_portion(x+width_split, y, x+w, y+h);
+ 
+			return left - right;						
+		}			
+		case 1: { //2-rectangle vertical
+			height_splt = h / 2;
+			top = sum_portion(x, y, x+w, y+height_split);
+			bottom = sum_portion(x, y+height_split, x+w, y+h);
+
+			return top - bottom;
+		}
+		case 2: { //3-rectangle horizontal
+			width_split = w / 3;
+			left = sum_portion(x, y, x+width_split, y+h);
+			center = sum_portion(x+width_split, y, x+(2*width_split), y+h);
+			right = sum_portion(x+(2*width_split), y, x+w, y+h);
+
+			return left + right - center;
+		}
+		case 3: { //3-rectangle vertical
+			height_split = h / 3;
+			top = sum_portion(x, y, x+w, y+height_split);
+			center = sum_portion(x, y+height_split, x+w, y+(2*height_split));
+			bottom = sum_portion(x, y+(2*height_split), x+w, y+h);
+
+			return top + bottom - center;
+		}
+		case 4: { //4-rectangle
+			width_split = w / 2;
+			height_split = h / 2;
+			top_left = sum_portion(x, y, x+width_split, x+height_split);
+			top_right = sum_portion(x+width_split, y, x+w, y+height_split);
+			bottom_left = sum_portion(x, y+height_split, x+width_split, y+h);
+			bottom_right = sum_portion(x+width_split, y+height_split, x+w, y+h);
+
+			return top_left + bottom_right - top_right - bottom_left;
+
+
+		}	
+		default: return -1; //Should not happen
+	}	
+	return -1;
 }

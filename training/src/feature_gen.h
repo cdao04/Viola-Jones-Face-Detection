@@ -8,18 +8,19 @@
     generate the pool of Haar-like feature
     evaluate them efficiently with the integral image
 
-    4 feature types:
-        type 0: 2-rectangle horizontal  (top - bottom)
-        type 1: 2-rectangle vertical    (left - right)
+    5 feature types:
+        type 0: 2-rectangle horizontal  (left - right)
+        type 1: 2-rectangle vertical    (top - bottom)
         type 2: 3-rectangle horizontal  (left + right - center)
-        type 3: 4-rectangle diagonal    (top left + bottom right - top right - bottom left)
+		type 3: 3-rectangle vertical	(top + bottom - center)
+        type 4: 4-rectangle diagonal    (top left + bottom right - top right - bottom left)
 
     integral image:
         II(x, y) : sum of all pixels above and to the left of (x, y)
 */
 
 struct HaarFeature {
-    int type;   /* feature type: 0, 1 , 2, 3 */
+    int type;   /* feature type: 0, 1 , 2, 3, 4 */
     int x, y;   /* top-left pixzel position */
     int w, h;   /* width and height of feature window */
 };
