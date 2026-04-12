@@ -24,7 +24,7 @@
 */
 
 struct WeakClassifier{
-    HaarFeature feature;    /* single feature used in this classifier */
+    HaarFeature feature;    /* single feature used in this classifier. from feature_gen */
     int threshold;          /* decision threshold */
     int polarity;           /* 1 or -1 */
     int weight;             /* weight of feature */
@@ -50,5 +50,12 @@ int adaboost(std::vector<Sample>& samples,
              std::vector<HaarFeature>& feature_pool, 
              int M, 
              std::vector<WeakClassifier>& weak_classifiers);
+
+
+struct FeatureResponse{
+    double response;       /* feature response value */
+    int label;             /* true label of the sample */
+    double weight;         /* weight of the sample */
+};
 
 #endif
