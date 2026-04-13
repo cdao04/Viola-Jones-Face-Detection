@@ -2,7 +2,8 @@
 #define CONFIG_H
 
 #include "adaboost.h"
-
+#include <stdio.h>
+#include <iostream>
 /*
 
     formatting of the StrongClassifier into a plaintext configuration file
@@ -36,7 +37,7 @@
         0 on success, -1 on error
 */
 
-int write_config(const WeakClassifier& wc, int index, const char* directory);
+int write_config(const std::vector<WeakClassifier>& wc, int index, const char* directory);
 
 /* read_config()
 
@@ -52,7 +53,7 @@ int write_config(const WeakClassifier& wc, int index, const char* directory);
         0 on success, -1 on error
 */
 
-int read_config(const char* config_path, WeakClassifier& wc);
+int read_config(const char* config_path, std::vector<WeakClassifier>& wc);
 
 #endif
 
