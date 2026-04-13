@@ -9,12 +9,11 @@ int weak_classify_sample(const WeakClassifier& wc, const Sample& sample) {
 	// compute image feature response
 	double response = feature_evaluate(wc.feature, i_image);
 
-	// apply weak classifier
+	// apply weak classifier and return result
 	if ((wc.polarity * response) < wc.polarity * wc.threshold) {
 		return 1;
 	}
 
 	return -1;
 }
-
 

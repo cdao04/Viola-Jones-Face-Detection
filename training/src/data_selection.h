@@ -3,7 +3,6 @@
 
 #include <vector>
 #include <string>
-
 /* 
     loads and preprocesses the labeled images from the MIT CBCL dataset
     each image is a 24 x 24 PNG, must be loaded in using enee408mim2txt
