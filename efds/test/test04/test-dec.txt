@@ -1,0 +1,5 @@
+This test verifies the functionality of the weak_classifier module. It
+creates a dummy Sample object and a weak classifier, applies the classifier,
+and checks that the classification result is correct.
+
+

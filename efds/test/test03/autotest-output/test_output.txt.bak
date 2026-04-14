@@ -1,0 +1,12 @@
+Tests started on:
+Sun 12 Apr 2026 08:37:08 PM EDT
+-----------------------------------------------------
+Test result for:
+/homes/c/d/cdao74/home/enee408m/wj-project/team6/test/test03
+Files ../correct-output.txt and output.txt differ
+-----------------------------------------------------
+Error comparison result for: 
+/homes/c/d/cdao74/home/enee408m/wj-project/team6/test/test03
+Files ../expected-errors.txt and error_output.txt differ
+Tests completed on:
+Sun 12 Apr 2026 08:37:09 PM EDT

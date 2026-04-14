@@ -25,9 +25,9 @@
 
 struct WeakClassifier{
     HaarFeature feature;    /* single feature used in this classifier. from feature_gen */
-    int threshold;          /* decision threshold */
+    double threshold;       /* decision threshold */
     int polarity;           /* 1 or -1 */
-    int weight;             /* weight of feature */
+    double weight;          /* weight of feature */
 };
 
 /* adaboost()
