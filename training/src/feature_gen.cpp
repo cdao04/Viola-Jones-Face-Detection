@@ -61,20 +61,22 @@ int feature_evaluate(const HaarFeature& feature, const int* ii) {
         int w = feature.w;
         int h = feature.h;
 
-	auto sum_portion = [&](int x1, int y1, int x2, int y2) -> int { //Used to find sum of feature portions
-		int sum = 0;
-		for (int y = y1; y < y2; y++) {
-			for (int x = x1; x < x2; x++) {
-				sum += ii[y1 * IMG_WIDTH + x1]; //Unsure if correct summing method
-			}
-		}
-		return sum;
+	auto sum_portion = [&](int x1, int y1, int x2, int y2) -> int {
+		// Use integral image rectangle sum formula
+		// (x1, y1): top-left (inclusive), (x2, y2): bottom-right (exclusive)
+		int A = (x1 > 0 && y1 > 0) ? ii[(y1-1) * IMG_WIDTH + (x1-1)] : 0;
+		int B = (y1 > 0) ? ii[(y1-1) * IMG_WIDTH + (x2-1)] : 0;
+		int C = (x1 > 0) ? ii[(y2-1) * IMG_WIDTH + (x1-1)] : 0;
+		int D = ii[(y2-1) * IMG_WIDTH + (x2-1)];
+		return D - B - C + A;
 	};
 	switch (feature.type) {
 		case 0: {//2-rectangle horizontal
 			int width_split = w / 2;
 			int left = sum_portion(x, y, x+width_split, y+h);
+			fprintf(stderr, "Left sum: %d\n", left);
 			int right = sum_portion(x+width_split, y, x+w, y+h);
+			fprintf(stderr, "Right sum: %d\n", right);
  
 			return left - right;						
 		}			
