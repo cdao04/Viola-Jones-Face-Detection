@@ -29,5 +29,4 @@
 # Usage: makeme [no arguments]
 
 # [FIXME: complete this script, this is just a template]
-g++ -std=c++17 test_data_select.cpp ../../training/src/data_selection.cpp -I../../src -o test_data_select
 

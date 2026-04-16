@@ -1,9 +1,9 @@
 #ifndef WEAK_CLASSIFIER_H
 #define WEAK_CLASSIFIER_H
 
-#include "../training/src/adaboost.h"
-#include "../training/src/feature_gen.h"
-#include "../training/src/data_selection.h"
+#include "../../training/src/adaboost.h"
+#include "../../training/src/feature_gen.h"
+#include "../../training/src/data_selection.h"
 
 /* Applies a weak classifier to a sample object
    The process:

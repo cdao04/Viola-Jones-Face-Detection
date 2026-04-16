@@ -106,7 +106,7 @@ int feature_evaluate(const HaarFeature& feature, const int* ii) {
 		case 4: { //4-rectangle
 			int width_split = w / 2;
 			int height_split = h / 2;
-			int top_left = sum_portion(x, y, x+width_split, x+height_split);
+			int top_left = sum_portion(x, y, x+width_split, y+height_split);
 			int top_right = sum_portion(x+width_split, y, x+w, y+height_split);
 			int bottom_left = sum_portion(x, y+height_split, x+width_split, y+h);
 			int bottom_right = sum_portion(x+width_split, y+height_split, x+w, y+h);

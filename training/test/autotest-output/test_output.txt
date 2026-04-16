@@ -1,0 +1,16 @@
+Tests started on:
+Thu 16 Apr 2026 12:25:03 PM EDT
+-----------------------------------------------------
+Test result for:
+/homes/c/d/cdao74/home/enee408m/wj-project/team6/training/test/test01
+-----------------------------------------------------
+Error comparison result for: 
+/homes/c/d/cdao74/home/enee408m/wj-project/team6/training/test/test01
+-----------------------------------------------------
+Test result for:
+/homes/c/d/cdao74/home/enee408m/wj-project/team6/training/test/test02
+-----------------------------------------------------
+Error comparison result for: 
+/homes/c/d/cdao74/home/enee408m/wj-project/team6/training/test/test02
+Tests completed on:
+Thu 16 Apr 2026 12:25:06 PM EDT

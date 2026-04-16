@@ -1,6 +1,6 @@
 #include <iostream>
 #include <vector>
-#include "../../training/src/data_selection.h"
+#include "../../src/data_selection.h"
 
 using namespace std;
 

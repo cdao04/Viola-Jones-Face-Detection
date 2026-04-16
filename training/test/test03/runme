@@ -25,8 +25,8 @@
 
 
 
-# Script to build the executable for this test
-# Usage: makeme [no arguments]
+# Script to run this test
+# Usage: runme [no arguments]
 
 # [FIXME: complete this script, this is just a template]
-g++ -std=c++17 test_wc.cpp ../../src/weak_classifier.cpp ../../training/src/feature_gen.cpp -I../../src -o test_wc
+
