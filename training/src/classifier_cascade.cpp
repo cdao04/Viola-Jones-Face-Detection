@@ -223,8 +223,10 @@ int train_cascade(const CascadeParameters& parameters,
             }
         }
 
+		/* debug print for training */
+		cout << "Bootstrapping: " << next_negatives.size() << " negatives collected for next stage" << endl;
         current_negatives = move(next_negatives);
-
+	}
     return cascade.num_stages;
 }
 

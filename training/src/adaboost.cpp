@@ -54,7 +54,12 @@ int adaboost(std::vector<Sample>& samples,
         WeakClassifier best_classifier;
         double min_error = std::numeric_limits<double>::max();
 
+		int feature_index = 0;
         for (const auto& feature : feature_pool) {
+			if (feature_index % 10 == 0) {
+				printf(" Scanning feature %d / %ld\n", feature_index, feature_pool.size());
+			}
+			feature_index++;
             // Compute feature responses for all samples
             std::vector<FeatureResponse> responses(num_samples);
             for (int i = 0; i < num_samples; ++i) {
@@ -111,6 +116,9 @@ int adaboost(std::vector<Sample>& samples,
             int h = (best_classifier.polarity * fval < best_classifier.polarity * best_classifier.threshold) ? +1 : -1;
             weights[i] = weights[i] * std::exp(-alpha * labels[i] * h);
         }
+
+		// Debug print for training
+		printf("Adaboost round %d / %d: Error = %f, Alpha = %f\n", m + 1, M, min_error, alpha);
 
         weak_classifiers.push_back(best_classifier);
     }

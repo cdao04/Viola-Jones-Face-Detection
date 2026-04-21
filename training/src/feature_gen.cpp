@@ -19,10 +19,11 @@ void integral_image(const unsigned char* pixels, int* ii) {
 }
 
 void feature_pool(std::vector<HaarFeature>& pool) {
-	for (int y = 0; y < IMG_HEIGHT; y++) {
-		for (int x = 0; x < IMG_WIDTH; x++) {
-			for (int h = 1; h + y <= IMG_HEIGHT; h++) {
-				for (int w = 1; w + x <= IMG_WIDTH; w++) {
+	// Adjusted range of iteration to reduce size of pool
+	for (int y = 0; y < IMG_HEIGHT; y+= 4) {
+		for (int x = 0; x < IMG_WIDTH; x+= 4) {
+			for (int h = 4; h + y <= IMG_HEIGHT; h+= 2) {
+				for (int w = 4; w + x <= IMG_WIDTH; w+= 2) {
 					//For each feature type it falls under, create new feature
 					
 					//if 2-rectangle horizontal...
@@ -74,9 +75,7 @@ int feature_evaluate(const HaarFeature& feature, const int* ii) {
 		case 0: {//2-rectangle horizontal
 			int width_split = w / 2;
 			int left = sum_portion(x, y, x+width_split, y+h);
-			fprintf(stderr, "Left sum: %d\n", left);
 			int right = sum_portion(x+width_split, y, x+w, y+h);
-			fprintf(stderr, "Right sum: %d\n", right);
  
 			return left - right;						
 		}			
