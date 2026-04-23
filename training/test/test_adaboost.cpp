@@ -2,10 +2,6 @@
 #include <vector>
 #include "../src/adaboost.h"
 
-
-
-
-
 void print_classifiers(const std::vector<WeakClassifier>& weak_classifiers) {
     for (size_t i = 0; i < weak_classifiers.size(); ++i) {
         std::cout << "Classifier " << i << ": feature.type=" << weak_classifiers[i].feature.type
@@ -119,6 +115,7 @@ int main() {
     }
 
     // 6. Contradictory labels
+    // This tests how the algorithm handles samples that are identical but have different labels, which can lead to infinite weights if not handled properly.
     {
         std::cout << "\nTest 6: Contradictory labels" << std::endl;
         Sample s1, s2;
