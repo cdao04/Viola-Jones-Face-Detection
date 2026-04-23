@@ -1,15 +1,17 @@
-CMAKE_MINIMUM_REQUIRED(VERSION 3.10)
+cmake_minimum_required(VERSION 3.10)
 
-PROJECT(team6)
+# UPDATE WHEN FINSIHED
 
-set(CMAKE_CXX_STANDARD 14)
+add_library(efds_lib
+    src/efds_graph.cpp
+    src/weak_classifier.cpp
+)
 
-add_subdirectory(src)
+target_include_directories(efds_lib PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${PROJECT_SOURCE_DIR}/training/src
+)
 
-# add other directories later (if needed)
-
-
-
-if(EXISTS "${PROJECT_SOURCE_DIR}/test")
-	add_subdirectory(test)
-endif()
+target_link_libraries(efds_lib
+    training_lib
+)

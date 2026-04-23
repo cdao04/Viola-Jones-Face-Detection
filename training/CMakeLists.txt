@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.10)
+
+add_library(training_lib
+    src/adaboost.cpp
+    src/classifier_cascade.cpp
+    src/config.cpp
+    src/data_selection.cpp
+    src/feature_gen.cpp
+)
+
+target_include_directories(training_lib PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+add_executable(training_driver
+    src/training_driver.cpp
+)
+
+target_link_libraries(training_driver
+    training_lib
+)
+
