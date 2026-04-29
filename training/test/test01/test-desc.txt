@@ -1,4 +1,4 @@
-This test veirifes the functio of loading the testing data as a Sample object.
+This test verifies the function of loading the testing data as a Sample object.
 The load_data() function is checked by loading one face and one nonface sample,
 where the total number of samples, label of the samples, and first pixel stored
 is verified for correctness.
