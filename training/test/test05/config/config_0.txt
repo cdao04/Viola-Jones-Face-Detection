@@ -1,0 +1,10 @@
+count 1
+classifier 0
+feature type 4
+x 12
+y 0
+w 10
+h 16
+threshold 1372.000000
+polarity -1
+weight 0.800445

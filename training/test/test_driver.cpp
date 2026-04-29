@@ -19,6 +19,9 @@ static void evaluate_design_space(const ClassifierCascade& cascade,
     int detected_faces = 0;
     int total_nonfaces = 0;
     int false_positives = 0;
+    int false_negatives = 0;
+	int correct = 0;
+    int total = samples.size();
 
     long long Tpos = 0;
     int Npos = 0;    
@@ -31,12 +34,18 @@ static void evaluate_design_space(const ClassifierCascade& cascade,
         int pred = evaluate_cascade(cascade, s.pixels);
 		auto end = chrono::high_resolution_clock::now();
 
+		if (pred == s.label) {
+            correct++;
+        }
+
         // Track detection statistics
         if (s.label == 1) {
             total_faces++;
             if (pred == 1) {
                 detected_faces++;
-            }
+            } else {
+				false_negatives++;
+			}
         } else {
             total_nonfaces++;
             if (pred == 1) {
@@ -44,6 +53,7 @@ static void evaluate_design_space(const ClassifierCascade& cascade,
             }
         }
 
+		// count latency for accepted face detection
         if (pred == 1) {
             Tpos += chrono::duration_cast<chrono::microseconds>(end - start).count();
             Npos++;
@@ -59,6 +69,9 @@ static void evaluate_design_space(const ClassifierCascade& cascade,
 
     double avg_latency =
         (Npos > 0) ? (double)Tpos / Npos : 0.0;
+
+	 double accuracy =
+        (total > 0) ? (double)correct / total : 0.0;
 
     // print results
 	printf("TOTAL_SAMPLES: %d\n", total);
@@ -78,7 +91,7 @@ static void evaluate_design_space(const ClassifierCascade& cascade,
 
 int main(int argc, char **argv) {
 	if (argc < 2) {
-        printf("Usage: ./driver.exe <M>\n");
+        printf("Usage: ./test_driver.exe <M>\n");
         return -1;
     }
 
@@ -86,16 +99,16 @@ int main(int argc, char **argv) {
     int M = atoi(argv[1]);
 
     const char *face_dataset =
-        "../data/project-dataset/training/face-txt";
+        "../face-txt";
     const char *nonface_dataset =
-        "../data/project-dataset/training/non-face-txt";
+        "../nonface-txt";
 
     // directory where trained cascade configs will be saved
     const char *config_directory = "./config";
 
     printf("WEAK_CLASSIFIERS_PER_STAGE: %d\n", M);
 
-    // load dataset
+    // load all dataset
     vector<Sample> samples;
     int sample_count = load_data(face_dataset, nonface_dataset, samples);
 
@@ -104,26 +117,33 @@ int main(int argc, char **argv) {
         return -1;
     }
 
-    
-    int split = sample_count * 0.7;
-
-    vector<Sample> train(samples.begin(), samples.begin() + split);
-    vector<Sample> test(samples.begin() + split, samples.end());
-
     // separate face and non-faces datasets
-    vector<Sample> faces;
-    vector<Sample> nonfaces;
+    vector<Sample> all_faces;
+    vector<Sample> all_nonfaces;
 
-    for (auto& s : train) {
+    for (auto& s : samples) {
         if (s.label == 1) {
-            faces.push_back(s);
+            all_faces.push_back(s);
         } else {
-            nonfaces.push_back(s);
+            all_nonfaces.push_back(s);
         }
     }
+	
+	int face_split = all_faces.size() * 0.7;
+    int nonface_split = all_nonfaces.size() * 0.7;
 
+    vector<Sample> faces(all_faces.begin(), all_faces.begin() + face_split);
+    vector<Sample> nonfaces(all_nonfaces.begin(), all_nonfaces.begin() + nonface_split);
+
+    vector<Sample> test;
+    test.insert(test.end(), all_faces.begin() + face_split, all_faces.end());
+    test.insert(test.end(), all_nonfaces.begin() + nonface_split, all_nonfaces.end());
+
+	// print
     printf("TRAIN FACES: %zu\n", faces.size());
     printf("TRAIN NONFACES: %zu\n", nonfaces.size());
+    printf("TEST FACES: %zu\n", all_faces.size() - face_split);
+    printf("TEST NONFACES: %zu\n", all_nonfaces.size() - nonface_split);
 
     // generate feature pool
     vector<HaarFeature> features;
@@ -131,19 +151,17 @@ int main(int argc, char **argv) {
 
     printf("FEATURE_COUNT: %lu\n", features.size());
 
-    // setup cascade
+    // setup cascade parametes
     CascadeParameters params;
-
     params.max_stages = 1;                // fixed for ITS (only testing M)
     params.M = M;                         // variable we are experimenting with
-    params.target_detection_rate = 0.9;
+	params.target_detection_rate = 0.9;
     params.max_false_positive_rate = 0.5;
     params.target_overall_fp = 0.1;
     params.config_directory = config_directory;
 
     // train cascade
     ClassifierCascade cascade;
-
     int stages = train_cascade(params, faces, nonfaces, features, cascade);
 
     if (stages < 0) {

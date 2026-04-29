@@ -1,0 +1,10 @@
+This test is part of the experiemntation process to determine the final
+model for the cascade and to select the best features for the classifier.
+For this test, the performance of when M = 1 weak classifier in the strong
+classifier is evaluated for:
+	- Detection rate
+	- False positive rate
+	- Overall classification accuracy
+	- Average latency for positive detections
+In addition to these performance metrics, the test also ensures that the
+algorithm, adaboost, feature generations, and dataset loading works.
