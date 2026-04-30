@@ -9,8 +9,10 @@ Description
 #include "weak_classifier.h"
 
 #include <vector>
+#include <cstring>
 #include "classifier_cascade.h"
 #include "config.h"
+#include "efds_types.h"
 //other includes...
 extern "C" {
 #include "welt_c_fifo.h"
@@ -48,5 +50,6 @@ private:
 	char *fileset;
 	std::vector<WeakClassifier> weak_classifiers;
 	double decision_threshold;
+	IIS *current_iis;
 };
 #endif

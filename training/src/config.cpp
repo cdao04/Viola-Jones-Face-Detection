@@ -8,7 +8,8 @@ int write_config(const std::vector<WeakClassifier>& wc, int index, const char* d
 	char filepath[256];
 	int classifier_count = (int)wc.size();
 	
-	snprintf(filepath, sizeof(filepath), "%s/config_%d.txt", directory, index);
+	// 4/30/26 changed file name to stage_x.cfg to be consistent
+	snprintf(filepath, sizeof(filepath), "%s/stage_%d.cfg", directory, index);
 
 	FILE* fp = fopen(filepath, "w");
 	if (fp == NULL) {

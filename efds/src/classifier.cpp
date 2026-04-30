@@ -103,7 +103,14 @@ void classifier::invoke() {
 }
 
 classifier::~classifier() {
-	mode = CLASSIFIER_CONFIGURE; 
+	delete[] fileset;
+}
+
+void classifier::reset() {
+    mode = CLASSIFIER_CONFIGURE;
+    current_iis = nullptr;
+    weak_classifiers.clear();
+    decision_threshold = 0.0;
 }
 
 void classifier::connect(welt_cpp_graph *graph) {
