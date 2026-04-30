@@ -11,7 +11,7 @@
 		(2) Evaluate the selected feature from a list of N features
 		(3) Apply the threshold and polarity
 
-   The function will return either 1 (face) or -1 (non-face) */
+   The function will return either 1 (face) or 0 (non-face) */
 int weak_classify_sample(const WeakClassifier& wc, const Sample& sample);
 
 

@@ -14,6 +14,6 @@ int weak_classify_sample(const WeakClassifier& wc, const Sample& sample) {
 		return 1;
 	}
 
-	return -1;
+	return 0;
 }
 

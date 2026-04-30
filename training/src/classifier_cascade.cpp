@@ -311,8 +311,9 @@ int load_cascade(const char* config_directory,
     /* read weak classifiers for each stage via config.h */
     for (int s = 0; s < num_stages; s++) {
         char config_path[256];
+		//fix: %s/config_%d.txt -> %s/stage_%d.cfg
         snprintf(config_path, sizeof(config_path),
-                 "%s/config_%d.txt", config_directory, s);
+                 "%s/stage_%d.cfg", config_directory, s);
 
         StrongClassifier sc;
         sc.stage_index        = s;
