@@ -1,0 +1,76 @@
+Loaded 6 samples
+Running EFDS with 1 stage(s)...
+actor is_source enabled
+actor is_source invoked
+actor classifier enabled
+actor classifier invoked
+actor is_source enabled
+actor is_source invoked
+actor classifier enabled
+actor classifier invoked
+actor is_source enabled
+actor is_source invoked
+actor classifier enabled
+0.000000 < 1.089843, Classifier decision: this is not a face
+actor classifier invoked
+actor is_source enabled
+actor is_source invoked
+actor classifier enabled
+actor classifier invoked
+actor iis_sink reject enabled
+actor iis_sink reject invoked
+actor is_source enabled
+actor is_source invoked
+actor classifier enabled
+actor classifier invoked
+actor is_source enabled
+actor is_source invoked
+actor classifier enabled
+0.800445 < 1.089843, Classifier decision: this is not a face
+actor classifier invoked
+actor is_source enabled
+actor is_source invoked
+actor classifier enabled
+actor classifier invoked
+actor iis_sink reject enabled
+actor iis_sink reject invoked
+actor classifier enabled
+actor classifier invoked
+actor classifier enabled
+0.000000 < 1.089843, Classifier decision: this is not a face
+actor classifier invoked
+actor classifier enabled
+actor classifier invoked
+actor iis_sink reject enabled
+actor iis_sink reject invoked
+actor classifier enabled
+actor classifier invoked
+actor classifier enabled
+1.520282 >= 1.089843, Classifier decision: this is a face
+actor classifier invoked
+actor classifier enabled
+actor classifier invoked
+actor iis_sink accept enabled
+actor iis_sink accept invoked
+actor classifier enabled
+actor classifier invoked
+actor classifier enabled
+0.000000 < 1.089843, Classifier decision: this is not a face
+actor classifier invoked
+actor classifier enabled
+actor classifier invoked
+actor iis_sink reject enabled
+actor iis_sink reject invoked
+actor classifier enabled
+actor classifier invoked
+actor classifier enabled
+1.520282 >= 1.089843, Classifier decision: this is a face
+actor classifier invoked
+actor classifier enabled
+actor classifier invoked
+actor iis_sink accept enabled
+actor iis_sink accept invoked
+delete efds_graph
+Done.
+Accepted images written to: ./results/accepted.txt
+Rejected images written to: ./results/rejected_stage_[i].txt

@@ -1,0 +1,6 @@
+Index t1: 1
+Index t2: 1
+Same pointer: 1
+Width: 24
+Height: 24
+First pixel: 104

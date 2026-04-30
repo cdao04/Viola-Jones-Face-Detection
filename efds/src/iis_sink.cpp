@@ -31,7 +31,6 @@ void iis_sink::invoke() {
         case IIS_SINK_PROCESS: {
             IIS *iis = NULL;
             welt_c_fifo_read(in, &iis);
-
             if (iis == NULL) {
                 cerr << "iis_sink: received null IIS token" << endl;
                 mode = IIS_SINK_ERROR;
@@ -43,12 +42,13 @@ void iis_sink::invoke() {
                 mode = IIS_SINK_ERROR;
                 break;
             }
-
+	/*		
+			printf("SEGFAULT CHECK !! 2\n");
             // free IIS token
             delete[] iis->subwindow->data;
             delete iis->subwindow;
             delete iis;
-
+*/
             mode = IIS_SINK_PROCESS;
             break;
         }

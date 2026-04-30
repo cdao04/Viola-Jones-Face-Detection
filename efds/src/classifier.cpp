@@ -75,9 +75,11 @@ void classifier::invoke() {
 			}	
 
 			// Decide where to move
-			if (weighted_sum >= decision_threshold) {
+			if (weighted_sum >= decision_threshold) {	
+				printf("%f >= %f, Classifier decision: this is a face\n", weighted_sum, decision_threshold);
 				mode = CLASSIFIER_TRUE;
 			} else {
+				printf("%f < %f, Classifier decision: this is not a face\n", weighted_sum, decision_threshold);
 				mode = CLASSIFIER_FALSE;
 			}
 			break;
@@ -85,6 +87,7 @@ void classifier::invoke() {
 
 		case CLASSIFIER_TRUE: {
 			welt_c_fifo_write(c_continue, &current_iis);
+			mode = CLASSIFIER_READ;
 			break;
 		}
 
