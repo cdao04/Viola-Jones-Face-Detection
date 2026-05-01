@@ -37,5 +37,10 @@ add_executable(detect
 target_link_libraries(detect
     efds_lib
     training_lib
-    stdc++fs
 )
+
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(detect stdc++fs)
+endif()
+
+INSTALL(TARGETS detect DESTINATION $ENV{UXTMP})

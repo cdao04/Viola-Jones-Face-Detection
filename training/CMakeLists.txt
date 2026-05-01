@@ -13,11 +13,14 @@ target_include_directories(training_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-add_executable(training_driver
-    src/training_driver.cpp
-)
+if(NOT CMAKE_CROSSCOMPILING)
+    add_executable(training_driver
+        src/training_driver.cpp
+    )
 
-target_link_libraries(training_driver
-    training_lib
-)
+    target_link_libraries(training_driver
+        training_lib
+    )
 
+    INSTALL(TARGETS training_driver DESTINATION $ENV{UXTMP})
+endif()

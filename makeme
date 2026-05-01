@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+# export UXTARGET=raspi   	(for Pi cross-compile)
+# export UXTARGET=native  	(for the enee408m server)
+# Run enee408m_proj_config 	only when CMakeLists.txt changes.
+# Run ./makeme                   
+
+enee408m_makeme
+
