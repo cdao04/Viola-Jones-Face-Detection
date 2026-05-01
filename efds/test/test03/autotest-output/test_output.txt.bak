@@ -1,0 +1,12 @@
+Tests started on:
+Thu 30 Apr 2026 10:32:06 AM EDT
+-----------------------------------------------------
+Test result for:
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/test03
+Files ../correct-output.txt and output.txt differ
+-----------------------------------------------------
+Error comparison result for: 
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/test03
+Files ../expected-errors.txt and error_output.txt differ
+Tests completed on:
+Thu 30 Apr 2026 10:32:07 AM EDT

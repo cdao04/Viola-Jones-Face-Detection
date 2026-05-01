@@ -40,7 +40,7 @@ efds_graph::efds_graph(const vector<Sample>& samples,
 
     // iis_source
     actors.push_back(new iis_source(fifos[0], samples, 0));
-    descriptors.push_back((char*)"actor iis_source");
+    descriptors.push_back((char*)"is_source");
 
     // Classifiers
     for (int i = 0; i < n; i++) {
@@ -54,14 +54,14 @@ efds_graph::efds_graph(const vector<Sample>& samples,
 
         actors.push_back(new classifier(input_fifo, continue_fifo,
                 abort_fifo, config_path));
-        descriptors.push_back((char*)"actor classifier");
+        descriptors.push_back((char*)"classifier");
     }
 
 	// Accept sink
 	char *accept_path = new char[256];
 	snprintf(accept_path, 256, "%s", accept_file);
 	actors.push_back(new iis_sink(fifos[2 * n], accept_path, n + 1));
-	descriptors.push_back((char*)"actor iis_sink accept");
+	descriptors.push_back((char*)"iis_sink accept");
 
     // Reject sinks - one per classifier
     for (int i = 0; i < n; i++) {
@@ -69,7 +69,7 @@ efds_graph::efds_graph(const vector<Sample>& samples,
         snprintf(reject_path, 256,
                 "%s_stage_%d.txt", reject_file, i);
         actors.push_back(new iis_sink(fifos[2 * i + 1], reject_path, n + 2 + i));
-        descriptors.push_back((char*)"actor iis_sink reject");
+        descriptors.push_back((char*)"iis_sink reject");
     }
 
     actor_count = (int)actors.size();
