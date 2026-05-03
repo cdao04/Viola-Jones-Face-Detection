@@ -38,7 +38,7 @@ static void evaluate_design_space(const ClassifierCascade& cascade,
             correct++;
         }
 
-        // Track detection statistics
+        // track detection statistics
         if (s.label == 1) {
             total_faces++;
             if (pred == 1) {

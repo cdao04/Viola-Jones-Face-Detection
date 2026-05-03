@@ -1,0 +1,10 @@
+Tests started on:
+Sun 03 May 2026 11:56:15 AM EDT
+-----------------------------------------------------
+Test result for:
+/homes/c/d/cdao74/home/enee408m/wj-project/team6/training/test/testM5
+-----------------------------------------------------
+Error comparison result for: 
+/homes/c/d/cdao74/home/enee408m/wj-project/team6/training/test/testM5
+Tests completed on:
+Sun 03 May 2026 11:58:21 AM EDT
