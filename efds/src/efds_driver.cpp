@@ -3,6 +3,7 @@
 #include <string>
 #include <sstream>
 #include <fstream>
+#include <map>
 #include <dirent.h>
 #include <sys/stat.h>
 #include "efds_graph.h"
@@ -117,6 +118,25 @@ int main(int argc, char **argv) {
 
     graph->scheduler();
 
+	map<int, string> results;
+	ifstream acc(accept_file);
+	int idx;
+
+	while (acc >> idx) results[idx] = "F";
+	
+	for (int i = 0; i < n; i++) {
+    	char rpath[512];
+    	snprintf(rpath, 512, "%s_stage_%d.txt", reject_file, i);
+    	ifstream rej(rpath);
+    	while (rej >> idx) if (!results.count(idx)) results[idx] = "NF";
+	}
+
+	ofstream out("results.txt");
+
+	for (map<int, string>::iterator it = results.begin(); it != results.end(); ++it) {
+    	out << it->first << " " << it->second << "\n";
+	}
+
     delete graph;
 
     cout << "Done." << endl;
@@ -125,3 +145,4 @@ int main(int argc, char **argv) {
 
     return 0;
 }
+
