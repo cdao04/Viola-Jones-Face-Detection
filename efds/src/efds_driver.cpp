@@ -118,31 +118,37 @@ int main(int argc, char **argv) {
 
     graph->scheduler();
 
-	map<int, string> results;
-	ifstream acc(accept_file);
-	int idx;
-
-	while (acc >> idx) results[idx] = "F";
-	
-	for (int i = 0; i < n; i++) {
-    	char rpath[512];
-    	snprintf(rpath, 512, "%s_stage_%d.txt", reject_file, i);
-    	ifstream rej(rpath);
-    	while (rej >> idx) if (!results.count(idx)) results[idx] = "NF";
-	}
-
-	ofstream out("results.txt");
-
-	for (map<int, string>::iterator it = results.begin(); it != results.end(); ++it) {
-    	out << it->first << " " << it->second << "\n";
-	}
-
+    // Destroy graph BEFORE reading the accept/reject files.
+    // iis_sink only flushes its fopen'd output files when its destructor
+    // runs fclose, so we must delete the graph first or we'll read empty
+    // files into the results map.
     delete graph;
+
+    // Build combined F/NF results file from the per-stage accept/reject outputs
+    map<int, string> results;
+    ifstream acc(accept_file);
+    int idx;
+
+    while (acc >> idx) results[idx] = "F";
+
+    for (int i = 0; i < n; i++) {
+        char rpath[512];
+        snprintf(rpath, 512, "%s_stage_%d.txt", reject_file, i);
+        ifstream rej(rpath);
+        while (rej >> idx) {
+            if (!results.count(idx)) results[idx] = "NF";
+        }
+    }
+
+    ofstream out("results.txt");
+    for (map<int, string>::iterator it = results.begin(); it != results.end(); ++it) {
+        out << it->first << " " << it->second << "\n";
+    }
 
     cout << "Done." << endl;
     cout << "Accepted images written to: " << accept_file << endl;
     cout << "Rejected images written to: " << reject_file << "_stage_[i].txt" << endl;
+    cout << "Combined F/NF results written to: results.txt" << endl;
 
     return 0;
 }
-

@@ -42,13 +42,13 @@ void iis_sink::invoke() {
                 mode = IIS_SINK_ERROR;
                 break;
             }
-	/*		
-			printf("SEGFAULT CHECK !! 2\n");
+			
+			// printf("SEGFAULT CHECK !! 2\n");
             // free IIS token
             delete[] iis->subwindow->data;
             delete iis->subwindow;
             delete iis;
-*/
+
             mode = IIS_SINK_PROCESS;
             break;
         }
