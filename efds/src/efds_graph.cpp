@@ -82,9 +82,7 @@ void efds_graph::scheduler() {
 		progress = 0;
 		for (int i = 0; i < (int)actors.size(); i++) {
 			if (actors[i]->enable()) {
-				cout << "actor " << descriptors[i] << " enabled" << endl;
 				actors[i]->invoke();
-				cout << "actor " << descriptors[i] << " invoked" << endl;
 				progress = 1;
 			}
 		}
