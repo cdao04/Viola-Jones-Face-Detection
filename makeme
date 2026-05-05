@@ -1,9 +1,22 @@
 #!/usr/bin/env bash
+#
+#   export UXTARGET=raspi    
+#   export UXTARGET=native   
+#   enee408m_proj_config
+#   ./makeme
+#   scp "$UXTMP/detect" <user>@<pi-hostname>:~/
 
-# export UXTARGET=raspi   	(for Pi cross-compile)
-# export UXTARGET=native  	(for the enee408m server)
-# Run enee408m_proj_config 	only when CMakeLists.txt changes.
-# Run ./makeme                   
+lxprog=$(basename "$BASH_SOURCE")
 
+if [ -z "$UXTARGET" ]; then
+    >&2 echo "$lxprog error: UXTARGET is not set."
+    >&2 echo "  Set it before running:"
+    >&2 echo "    export UXTARGET=raspi    # for Raspberry Pi"
+    >&2 echo "    export UXTARGET=native   # for the enee408m server"
+    exit 1
+fi
+
+echo "$lxprog: building for target: $UXTARGET"
 enee408m_makeme
+
 

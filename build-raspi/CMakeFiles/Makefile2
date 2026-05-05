@@ -112,8 +112,8 @@ training/clean: training/CMakeFiles/training_lib.dir/clean
 # Target rules for target efds/CMakeFiles/detect.dir
 
 # All Build rule for target.
-efds/CMakeFiles/detect.dir/all: training/CMakeFiles/training_lib.dir/all
 efds/CMakeFiles/detect.dir/all: efds/CMakeFiles/efds_lib.dir/all
+efds/CMakeFiles/detect.dir/all: training/CMakeFiles/training_lib.dir/all
 	$(MAKE) -f efds/CMakeFiles/detect.dir/build.make efds/CMakeFiles/detect.dir/depend
 	$(MAKE) -f efds/CMakeFiles/detect.dir/build.make efds/CMakeFiles/detect.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/homes/p/a/parnikam/home/enee408m/team6/build-raspi/CMakeFiles --progress-num=1,2 "Built target detect"

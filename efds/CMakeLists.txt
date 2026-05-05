@@ -1,5 +1,4 @@
 cmake_minimum_required(VERSION 3.10)
-set(CMAKE_CXX_STANDARD 17)
 
 LINK_DIRECTORIES(
     $ENV{WELTERGEN}
@@ -24,7 +23,6 @@ target_link_libraries(efds_lib
     welt_c_runtime
     welt_cpp_actors_basic
     welt_cpp_actor
-    welt_cpp_actors_image
     welt_cpp_runtime
     welt_cpp_utils
     welt_cpp_graph
@@ -38,9 +36,5 @@ target_link_libraries(detect
     efds_lib
     training_lib
 )
-
-if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
-    target_link_libraries(detect stdc++fs)
-endif()
 
 INSTALL(TARGETS detect DESTINATION $ENV{UXTMP})

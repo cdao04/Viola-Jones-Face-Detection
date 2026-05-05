@@ -1,13 +1,13 @@
 #include "data_selection.h"
 
-#include <filesystem>
+#include <dirent.h>
+#include <sys/stat.h>
 #include <fstream>
 #include <iostream>
 #include <string>
 #include <sstream>
 
 using namespace std;
-namespace fs = std::filesystem;
 
 
 /* Reads a text image file and load a Sample object 
@@ -62,20 +62,27 @@ static bool load_sample_file(const string& filepath, int label, Sample& sample) 
    Returns the number of successsfully loaded samples or -1 if the directory does not exist */
 static int load_dir_sample(const string& directory, int label, vector<Sample>& total_samples) {
 	// check if directory exists
-	if (!fs::exists(directory) || !fs::is_directory(directory)) {
+	struct stat st;
+	if (stat(directory.c_str(), &st) != 0 || !S_ISDIR(st.st_mode)) {
 		return -1;
 	}
 
 	int count = 0;
 
 	// iterate through directory and load sample files
-	for (const auto& entry : fs::directory_iterator(directory)) {
-		if (!entry.is_regular_file()) {
+	DIR *dir = opendir(directory.c_str());
+	if (!dir) {
+		return -1;
+	}
+
+	struct dirent *entry;
+	while ((entry = readdir(dir)) != nullptr) {
+		if (entry->d_type != DT_REG) {
 			continue;
 		}
 
 		Sample sample;
-		string filepath = entry.path().string();
+		string filepath = directory + "/" + string(entry->d_name);
 
 		// check is sample is able to be loaded
 		if (load_sample_file(filepath, label, sample)) {
@@ -85,7 +92,8 @@ static int load_dir_sample(const string& directory, int label, vector<Sample>& t
 			cerr << "WARNING: failed to load sample file " << filepath << endl;
 		}
 	}
-	
+
+	closedir(dir);
 	return count;
 }
 
@@ -114,5 +122,3 @@ int load_data(const string& face_directory,
 
 	return face_count + nonface_count;
 }
-
-

@@ -1,7 +1,11 @@
 cmake_minimum_required(VERSION 3.10)
 PROJECT(team6-project)
 
-set(CMAKE_CXX_STANDARD 17)
+if(CMAKE_CROSSCOMPILING)
+    set(CMAKE_CXX_STANDARD 14)
+else()
+    set(CMAKE_CXX_STANDARD 17)
+endif()
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 INCLUDE_DIRECTORIES(
@@ -15,5 +19,3 @@ INCLUDE_DIRECTORIES(
 
 add_subdirectory(efds)
 add_subdirectory(training)
-
-

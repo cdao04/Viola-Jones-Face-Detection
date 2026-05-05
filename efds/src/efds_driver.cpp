@@ -3,12 +3,12 @@
 #include <string>
 #include <sstream>
 #include <fstream>
-#include <filesystem>
+#include <dirent.h>
+#include <sys/stat.h>
 #include "efds_graph.h"
 #include "../../training/src/data_selection.h"
 
 using namespace std;
-namespace fs = std::filesystem;
 
 static bool load_sample(const string& filepath, Sample& sample) {
     ifstream fin(filepath);
@@ -43,19 +43,29 @@ static bool load_sample(const string& filepath, Sample& sample) {
 static int load_samples(const string& directory, vector<Sample>& samples) {
     samples.clear();
 
-    if (!fs::exists(directory) || !fs::is_directory(directory)) {
+    struct stat st;
+    if (stat(directory.c_str(), &st) != 0 || !S_ISDIR(st.st_mode)) {
         cerr << "ERROR: directory does not exist: " << directory << endl;
         return -1;
     }
 
-    int count = 0;
-    for (const auto& entry : fs::directory_iterator(directory)) {
-        if (!entry.is_regular_file()) continue;
-        if (entry.path().extension() != ".txt") continue;
+    DIR *dir = opendir(directory.c_str());
+    if (!dir) {
+        cerr << "ERROR: could not open directory: " << directory << endl;
+        return -1;
+    }
 
+    int count = 0;
+    struct dirent *entry;
+    while ((entry = readdir(dir)) != nullptr) {
+        if (entry->d_type != DT_REG) continue;
+
+        string name(entry->d_name);
+        if (name.size() < 4 || name.substr(name.size() - 4) != ".txt") continue;
+
+        string filepath = directory + "/" + name;
         Sample sample;
         sample.label = -1;  // At this point label is unknown, so set to -1
-        string filepath = entry.path().string();
 
         if (load_sample(filepath, sample)) {
             samples.push_back(sample);
@@ -65,6 +75,7 @@ static int load_samples(const string& directory, vector<Sample>& samples) {
         }
     }
 
+    closedir(dir);
     return count;
 }
 
