@@ -3,6 +3,7 @@
 
 # build and testing folders
 build/
+build-raspi/
 project-dataset/
 training/data/
 
