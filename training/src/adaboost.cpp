@@ -56,11 +56,13 @@ int adaboost(std::vector<Sample>& samples,
 
 		int feature_index = 0;
         for (const auto& feature : feature_pool) {
-			if (feature_index % 10 == 0) {
-				printf(" Scanning feature %d / %ld\n", feature_index, feature_pool.size());
-			}
-			feature_index++;
-            // Compute feature responses for all samples
+            if (feature_index % 1000 == 0) {
+        		printf("Round %d/%d | Scanning feature %d / %zu\n",
+               m + 1, M, feature_index, feature_pool.size());
+        		fflush(stdout);
+    		}
+    		feature_index++;
+			// Compute feature responses for all samples
             std::vector<FeatureResponse> responses(num_samples);
             for (int i = 0; i < num_samples; ++i) {
                 responses[i].response = feature_evaluate(feature, integral_images[i].data());

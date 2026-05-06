@@ -103,6 +103,10 @@ int main(int argc, char **argv) {
     const char *nonface_dataset =
         "../nonface-txt";
 
+	const char *face_eval_dataset = "../face-txt-eval";
+
+	const char *nonface_eval_dataset = "../nonface-txt-eval";
+
     // directory where trained cascade configs will be saved
     const char *config_directory = "./config";
 
@@ -111,39 +115,52 @@ int main(int argc, char **argv) {
     // load all dataset
     vector<Sample> samples;
     int sample_count = load_data(face_dataset, nonface_dataset, samples);
-
     if (sample_count < 0) {
         cerr << "Error loading data\n";
         return -1;
     }
 
     // separate face and non-faces datasets
-    vector<Sample> all_faces;
-    vector<Sample> all_nonfaces;
+    vector<Sample> faces;
+    vector<Sample> nonfaces;
 
     for (auto& s : samples) {
         if (s.label == 1) {
-            all_faces.push_back(s);
+            faces.push_back(s);
         } else {
-            all_nonfaces.push_back(s);
+            nonfaces.push_back(s);
         }
     }
-	
-	int face_split = all_faces.size() * 0.7;
-    int nonface_split = all_nonfaces.size() * 0.7;
 
-    vector<Sample> faces(all_faces.begin(), all_faces.begin() + face_split);
-    vector<Sample> nonfaces(all_nonfaces.begin(), all_nonfaces.begin() + nonface_split);
+	// take every other sample to keep diversity
+	vector<Sample> faces_reduced, nonfaces_reduced;
+	for (int i = 0; i < (int)faces.size(); i += 2)
+    	faces_reduced.push_back(faces[i]);
+	for (int i = 0; i < (int)nonfaces.size(); i += 2)
+    	nonfaces_reduced.push_back(nonfaces[i]);
+	faces = faces_reduced;
+	nonfaces = nonfaces_reduced;
 
+		
     vector<Sample> test;
-    test.insert(test.end(), all_faces.begin() + face_split, all_faces.end());
-    test.insert(test.end(), all_nonfaces.begin() + nonface_split, all_nonfaces.end());
+	int eval_count = load_data(face_eval_dataset, nonface_eval_dataset, test);
+	if (eval_count < 0) {
+		cerr << "Error loading evaluation data\n";
+		return -1;
+	}
 
 	// print
     printf("TRAIN FACES: %zu\n", faces.size());
     printf("TRAIN NONFACES: %zu\n", nonfaces.size());
-    printf("TEST FACES: %zu\n", all_faces.size() - face_split);
-    printf("TEST NONFACES: %zu\n", all_nonfaces.size() - nonface_split);
+
+	int eval_faces = 0;
+	int eval_nonfaces = 0;
+	for (const auto& s : test) {
+		if (s.label == 1) eval_faces++;
+		else eval_nonfaces++;
+	}
+    printf("EVAL FACES: %d\n", eval_faces);
+    printf("EVAL NONFACES: %d\n", eval_nonfaces);
 
     // generate feature pool
     vector<HaarFeature> features;
@@ -155,7 +172,7 @@ int main(int argc, char **argv) {
     CascadeParameters params;
     params.max_stages = 1;                // fixed for ITS (only testing M)
     params.M = M;                         // variable we are experimenting with
-	params.target_detection_rate = 0.9;
+	params.target_detection_rate = 0.99;
     params.max_false_positive_rate = 0.5;
     params.target_overall_fp = 0.1;
     params.config_directory = config_directory;

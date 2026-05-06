@@ -77,13 +77,19 @@ static int load_dir_sample(const string& directory, int label, vector<Sample>& t
 
 	struct dirent *entry;
 	while ((entry = readdir(dir)) != nullptr) {
-		if (entry->d_type != DT_REG) {
+		if (string(entry->d_name) == "." || string(entry->d_name) == "..") {
 			continue;
 		}
 
-		Sample sample;
 		string filepath = directory + "/" + string(entry->d_name);
 
+		// use stat to check if it's a regular file
+    	struct stat entry_st;
+    	if (stat(filepath.c_str(), &entry_st) != 0 || !S_ISREG(entry_st.st_mode)) {
+        	continue;
+    	}
+
+		Sample sample;
 		// check is sample is able to be loaded
 		if (load_sample_file(filepath, label, sample)) {
 			total_samples.push_back(sample);
