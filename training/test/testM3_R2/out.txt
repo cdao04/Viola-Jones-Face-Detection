@@ -1,0 +1,47 @@
+WEAK_CLASSIFIERS_PER_STAGE: 3
+TRAIN FACES: 973
+TRAIN NONFACES: 1820
+EVAL FACES: 485
+EVAL NONFACES: 909
+FEATURE_COUNT: 4752
+=== Training stage 0 | positives=973  negatives=1820 ===
+Round 1/3 | Scanning feature 0 / 4752
+Round 1/3 | Scanning feature 1000 / 4752
+Round 1/3 | Scanning feature 2000 / 4752
+Round 1/3 | Scanning feature 3000 / 4752
+Round 1/3 | Scanning feature 4000 / 4752
+Adaboost round 1 / 3: Error = 0.124158, Alpha = 0.976815
+Round 2/3 | Scanning feature 0 / 4752
+Round 2/3 | Scanning feature 1000 / 4752
+Round 2/3 | Scanning feature 2000 / 4752
+Round 2/3 | Scanning feature 3000 / 4752
+Round 2/3 | Scanning feature 4000 / 4752
+Adaboost round 2 / 3: Error = 0.217640, Alpha = 0.639735
+Round 3/3 | Scanning feature 0 / 4752
+Round 3/3 | Scanning feature 1000 / 4752
+Round 3/3 | Scanning feature 2000 / 4752
+Round 3/3 | Scanning feature 3000 / 4752
+Round 3/3 | Scanning feature 4000 / 4752
+Adaboost round 3 / 3: Error = 0.241991, Alpha = 0.570898
+  Stage 0: threshold=-1.04565  detection=0.995889  FP rate=0.416484
+  decision_threshold: -1.04565
+  alpha_sum (weight_sum): 2.18745
+  default AdaBoost threshold (0.5 * alpha_sum): 1.09372
+  face scores    - min: -2.18745 max: 2.18745 median: 2.18745
+  nonface scores - min: -2.18745 max: 2.18745 median: -2.18745
+  num_pos: 973 num_neg: 1820
+  Overall FP so far: 0.416484 | target: 0.1
+Bootstrapping: 758 negatives collected for next stage
+STAGES_TRAINED: 1
+
+=== TEST RESULTS ===
+TOTAL_SAMPLES: 1394
+CORRECT: 1006
+ACCURACY: 72.17
+FALSE_POSITIVES: 385
+FALSE_NEGATIVES: 3
+DETECTION_RATE: 0.9938
+FALSE_POSITIVE_RATE: 0.4235
+POSITIVE_LATENCY_AVG_MS: 0.0053
+TOTAL_LATENCY_AVG_MS: 0.0046
+N_POSITIVE_DETECTIONS: 867

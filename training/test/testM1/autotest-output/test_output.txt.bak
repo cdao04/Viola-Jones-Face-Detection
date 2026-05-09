@@ -1,10 +1,11 @@
 Tests started on:
-Thu 30 Apr 2026 10:07:52 AM EDT
+Thu 07 May 2026 02:54:27 PM EDT
 -----------------------------------------------------
 Test result for:
 /homes/c/d/cdao74/home/enee408m/wj-project/team6/training/test/testM1
 -----------------------------------------------------
 Error comparison result for: 
 /homes/c/d/cdao74/home/enee408m/wj-project/team6/training/test/testM1
+Files ../expected-errors.txt and error_output.txt differ
 Tests completed on:
-Thu 30 Apr 2026 10:08:21 AM EDT
+Thu 07 May 2026 02:54:28 PM EDT

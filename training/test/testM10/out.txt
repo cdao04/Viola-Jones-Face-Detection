@@ -1,88 +1,89 @@
 WEAK_CLASSIFIERS_PER_STAGE: 10
-TRAIN FACES: 973
-TRAIN NONFACES: 1820
-EVAL FACES: 485
-EVAL NONFACES: 909
+TRAIN FACES: 210
+TRAIN NONFACES: 420
+TEST FACES: 90
+TEST NONFACES: 180
 FEATURE_COUNT: 4752
-=== Training stage 0 | positives=973  negatives=1820 ===
+=== Training stage 0 | positives=210  negatives=420 ===
 Round 1/10 | Scanning feature 0 / 4752
 Round 1/10 | Scanning feature 1000 / 4752
 Round 1/10 | Scanning feature 2000 / 4752
 Round 1/10 | Scanning feature 3000 / 4752
 Round 1/10 | Scanning feature 4000 / 4752
-Adaboost round 1 / 10: Error = 0.123217, Alpha = 0.981155
+Adaboost round 1 / 10: Error = 0.167857, Alpha = 0.800445
 Round 2/10 | Scanning feature 0 / 4752
 Round 2/10 | Scanning feature 1000 / 4752
 Round 2/10 | Scanning feature 2000 / 4752
 Round 2/10 | Scanning feature 3000 / 4752
 Round 2/10 | Scanning feature 4000 / 4752
-Adaboost round 2 / 10: Error = 0.217972, Alpha = 0.638763
+Adaboost round 2 / 10: Error = 0.191596, Alpha = 0.719837
 Round 3/10 | Scanning feature 0 / 4752
 Round 3/10 | Scanning feature 1000 / 4752
 Round 3/10 | Scanning feature 2000 / 4752
 Round 3/10 | Scanning feature 3000 / 4752
 Round 3/10 | Scanning feature 4000 / 4752
-Adaboost round 3 / 10: Error = 0.238291, Alpha = 0.581037
+Adaboost round 3 / 10: Error = 0.211017, Alpha = 0.659403
 Round 4/10 | Scanning feature 0 / 4752
 Round 4/10 | Scanning feature 1000 / 4752
 Round 4/10 | Scanning feature 2000 / 4752
 Round 4/10 | Scanning feature 3000 / 4752
 Round 4/10 | Scanning feature 4000 / 4752
-Adaboost round 4 / 10: Error = 0.257146, Alpha = 0.530428
+Adaboost round 4 / 10: Error = 0.208103, Alpha = 0.668200
 Round 5/10 | Scanning feature 0 / 4752
 Round 5/10 | Scanning feature 1000 / 4752
 Round 5/10 | Scanning feature 2000 / 4752
 Round 5/10 | Scanning feature 3000 / 4752
 Round 5/10 | Scanning feature 4000 / 4752
-Adaboost round 5 / 10: Error = 0.265912, Alpha = 0.507732
+Adaboost round 5 / 10: Error = 0.206967, Alpha = 0.671653
 Round 6/10 | Scanning feature 0 / 4752
 Round 6/10 | Scanning feature 1000 / 4752
 Round 6/10 | Scanning feature 2000 / 4752
 Round 6/10 | Scanning feature 3000 / 4752
 Round 6/10 | Scanning feature 4000 / 4752
-Adaboost round 6 / 10: Error = 0.242635, Alpha = 0.569143
+Adaboost round 6 / 10: Error = 0.211030, Alpha = 0.659364
 Round 7/10 | Scanning feature 0 / 4752
 Round 7/10 | Scanning feature 1000 / 4752
 Round 7/10 | Scanning feature 2000 / 4752
 Round 7/10 | Scanning feature 3000 / 4752
 Round 7/10 | Scanning feature 4000 / 4752
-Adaboost round 7 / 10: Error = 0.284323, Alpha = 0.461558
+Adaboost round 7 / 10: Error = 0.188034, Alpha = 0.731419
 Round 8/10 | Scanning feature 0 / 4752
 Round 8/10 | Scanning feature 1000 / 4752
 Round 8/10 | Scanning feature 2000 / 4752
 Round 8/10 | Scanning feature 3000 / 4752
 Round 8/10 | Scanning feature 4000 / 4752
-Adaboost round 8 / 10: Error = 0.279763, Alpha = 0.472820
+Adaboost round 8 / 10: Error = 0.190408, Alpha = 0.723682
 Round 9/10 | Scanning feature 0 / 4752
 Round 9/10 | Scanning feature 1000 / 4752
 Round 9/10 | Scanning feature 2000 / 4752
 Round 9/10 | Scanning feature 3000 / 4752
 Round 9/10 | Scanning feature 4000 / 4752
-Adaboost round 9 / 10: Error = 0.288558, Alpha = 0.451199
+Adaboost round 9 / 10: Error = 0.191561, Alpha = 0.719951
 Round 10/10 | Scanning feature 0 / 4752
 Round 10/10 | Scanning feature 1000 / 4752
 Round 10/10 | Scanning feature 2000 / 4752
 Round 10/10 | Scanning feature 3000 / 4752
 Round 10/10 | Scanning feature 4000 / 4752
-Adaboost round 10 / 10: Error = 0.294647, Alpha = 0.436460
-  Stage 0: threshold=-0.6315  detection=0.991778  FP rate=0.102747
-  decision_threshold: -0.6315
-  alpha_sum (weight_sum): 5.63029
-  default AdaBoost threshold (0.5 * alpha_sum): 2.81515
-  face scores    - min: -1.63512 max: 5.63029 median: 2.7734
-  nonface scores - min: -5.63029 max: 2.79627 median: -3.21448
-  num_pos: 973 num_neg: 1820
-  Overall FP so far: 0.102747 | target: 0.1
-Bootstrapping: 187 negatives collected for next stage
+Adaboost round 10 / 10: Error = 0.239504, Alpha = 0.577699
+  Stage 0: threshold=0.209285  detection=0.990476  FP rate=0.00714286
+  decision_threshold: 0.209285
+  alpha_sum (weight_sum): 6.93165
+  default AdaBoost threshold (0.5 * alpha_sum): 3.46583
+  face scores    - min: 0.0504138 max: 6.93165 median: 4.02891
+  nonface scores - min: -6.93165 max: 0.235979 median: -4.14098
+  num_pos: 210 num_neg: 420
+  Overall FP so far: 0.00714286 | target: 0.1
+INFO: train_cascade: target overall FP rate reached, done.
 STAGES_TRAINED: 1
 
 === TEST RESULTS ===
-TOTAL_SAMPLES: 1394
-CORRECT: 1275
-ACCURACY: 91.46
-FALSE_POSITIVES: 109
-FALSE_NEGATIVES: 10
-DETECTION_RATE: 0.9794
-FALSE_POSITIVE_RATE: 0.1199
-POSITIVE_LATENCY_AVG_US: 5.03
-N_POSITIVE_DETECTIONS: 584
+TOTAL_SAMPLES: 270
+CORRECT: 211
+ACCURACY: 78.15
+FALSE_POSITIVES: 23
+FALSE_NEGATIVES: 36
+DETECTION_RATE: 0.6000
+FALSE_POSITIVE_RATE: 0.1278
+POSITIVE_LATENCY_AVG_US: 0.0092
+TOTAL_LATNECY_AVG_MS: 0.0057
+N_POSITIVE_DETECTIONS: 77

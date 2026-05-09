@@ -25,6 +25,8 @@ static void evaluate_design_space(const ClassifierCascade& cascade,
 
     long long Tpos = 0;
     int Npos = 0;    
+	long long Tavg = 0;
+	int Navg = 0;
 
     // loop through all samples
     for (const auto& s : samples) {
@@ -33,6 +35,12 @@ static void evaluate_design_space(const ClassifierCascade& cascade,
         // run cascade classifier
         int pred = evaluate_cascade(cascade, s.pixels);
 		auto end = chrono::high_resolution_clock::now();
+
+		long long elapsed_us =
+    		chrono::duration_cast<chrono::microseconds>(end - start).count();
+
+		Tavg += elapsed_us;
+		Navg++;
 
 		if (pred == s.label) {
             correct++;
@@ -55,8 +63,8 @@ static void evaluate_design_space(const ClassifierCascade& cascade,
 
 		// count latency for accepted face detection
         if (pred == 1) {
-            Tpos += chrono::duration_cast<chrono::microseconds>(end - start).count();
-            Npos++;
+            Tpos += elapsed_us;
+    		Npos++;
         }
     }
 
@@ -67,11 +75,18 @@ static void evaluate_design_space(const ClassifierCascade& cascade,
     double false_positive_rate =
         (total_nonfaces > 0) ? (double)false_positives / total_nonfaces : 0.0;
 
-    double avg_latency =
+    double pos_latency =
         (Npos > 0) ? (double)Tpos / Npos : 0.0;
 
-	 double accuracy =
+	double avg_latency =
+    	(Navg > 0) ? (double)Tavg / Navg : 0.0;
+
+	double accuracy =
         (total > 0) ? (double)correct / total : 0.0;
+
+	// convert time to ms instead of us
+	double pos_latency_ms = pos_latency / 1000.0;
+	double avg_latency_ms = avg_latency / 1000.0;
 
     // print results
 	printf("TOTAL_SAMPLES: %d\n", total);
@@ -84,7 +99,8 @@ static void evaluate_design_space(const ClassifierCascade& cascade,
     printf("DETECTION_RATE: %.4f\n", detection_rate);
     printf("FALSE_POSITIVE_RATE: %.4f\n", false_positive_rate);
 
-    printf("POSITIVE_LATENCY_AVG_US: %.2f\n", avg_latency);
+    printf("POSITIVE_LATENCY_AVG_MS: %.4f\n", pos_latency_ms);
+	printf("TOTAL_LATENCY_AVG_MS: %.4f\n", avg_latency_ms);
     printf("N_POSITIVE_DETECTIONS: %d\n", Npos);
 }
 
@@ -99,9 +115,9 @@ int main(int argc, char **argv) {
     int M = atoi(argv[1]);
 
     const char *face_dataset =
-        "../face-txt";
+        "../face-txt-2";
     const char *nonface_dataset =
-        "../nonface-txt";
+        "../nonface-txt-2";
 
 	const char *face_eval_dataset = "../face-txt-eval";
 
@@ -195,4 +211,5 @@ int main(int argc, char **argv) {
 
     return 0;
 }
+
 
