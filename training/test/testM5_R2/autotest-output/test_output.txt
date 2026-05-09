@@ -1,0 +1,11 @@
+Tests started on:
+Sat 09 May 2026 10:37:39 AM EDT
+-----------------------------------------------------
+Test result for:
+/homes/c/d/cdao74/home/enee408m/wj-project/team6/training/test/testM5_R2
+-----------------------------------------------------
+Error comparison result for: 
+/homes/c/d/cdao74/home/enee408m/wj-project/team6/training/test/testM5_R2
+Files ../expected-errors.txt and error_output.txt differ
+Tests completed on:
+Sat 09 May 2026 11:23:52 AM EDT

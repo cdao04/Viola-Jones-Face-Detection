@@ -1,0 +1,59 @@
+WEAK_CLASSIFIERS_PER_STAGE: 5
+TRAIN FACES: 973
+TRAIN NONFACES: 1820
+EVAL FACES: 485
+EVAL NONFACES: 909
+FEATURE_COUNT: 4752
+=== Training stage 0 | positives=973  negatives=1820 ===
+Round 1/5 | Scanning feature 0 / 4752
+Round 1/5 | Scanning feature 1000 / 4752
+Round 1/5 | Scanning feature 2000 / 4752
+Round 1/5 | Scanning feature 3000 / 4752
+Round 1/5 | Scanning feature 4000 / 4752
+Adaboost round 1 / 5: Error = 0.124158, Alpha = 0.976815
+Round 2/5 | Scanning feature 0 / 4752
+Round 2/5 | Scanning feature 1000 / 4752
+Round 2/5 | Scanning feature 2000 / 4752
+Round 2/5 | Scanning feature 3000 / 4752
+Round 2/5 | Scanning feature 4000 / 4752
+Adaboost round 2 / 5: Error = 0.217640, Alpha = 0.639735
+Round 3/5 | Scanning feature 0 / 4752
+Round 3/5 | Scanning feature 1000 / 4752
+Round 3/5 | Scanning feature 2000 / 4752
+Round 3/5 | Scanning feature 3000 / 4752
+Round 3/5 | Scanning feature 4000 / 4752
+Adaboost round 3 / 5: Error = 0.241991, Alpha = 0.570898
+Round 4/5 | Scanning feature 0 / 4752
+Round 4/5 | Scanning feature 1000 / 4752
+Round 4/5 | Scanning feature 2000 / 4752
+Round 4/5 | Scanning feature 3000 / 4752
+Round 4/5 | Scanning feature 4000 / 4752
+Adaboost round 4 / 5: Error = 0.255919, Alpha = 0.533643
+Round 5/5 | Scanning feature 0 / 4752
+Round 5/5 | Scanning feature 1000 / 4752
+Round 5/5 | Scanning feature 2000 / 4752
+Round 5/5 | Scanning feature 3000 / 4752
+Round 5/5 | Scanning feature 4000 / 4752
+Adaboost round 5 / 5: Error = 0.252554, Alpha = 0.542517
+  Stage 0: threshold=-1.05453  detection=0.992806  FP rate=0.235165
+  decision_threshold: -1.05453
+  alpha_sum (weight_sum): 3.26361
+  default AdaBoost threshold (0.5 * alpha_sum): 1.6318
+  face scores    - min: -2.17857 max: 3.26361 median: 2.12181
+  nonface scores - min: -3.26361 max: 3.26361 median: -2.17857
+  num_pos: 973 num_neg: 1820
+  Overall FP so far: 0.235165 | target: 0.1
+Bootstrapping: 428 negatives collected for next stage
+STAGES_TRAINED: 1
+
+=== TEST RESULTS ===
+TOTAL_SAMPLES: 1394
+CORRECT: 1164
+ACCURACY: 83.50
+FALSE_POSITIVES: 224
+FALSE_NEGATIVES: 6
+DETECTION_RATE: 0.9876
+FALSE_POSITIVE_RATE: 0.2464
+POSITIVE_LATENCY_AVG_MS: 0.0051
+TOTAL_LATENCY_AVG_MS: 0.0047
+N_POSITIVE_DETECTIONS: 703
