@@ -115,13 +115,13 @@ int main(int argc, char **argv) {
     int M = atoi(argv[1]);
 
     const char *face_dataset =
-        "../face-txt-2";
+        "../../../dataset/training-sets/face-full";
     const char *nonface_dataset =
-        "../nonface-txt-2";
+        "../../../dataset/training-sets/nonface-full";
 
-	const char *face_eval_dataset = "../face-txt-eval";
+	const char *face_eval_dataset = "../../../dataset/training-sets/face-eval";
 
-	const char *nonface_eval_dataset = "../nonface-txt-eval";
+	const char *nonface_eval_dataset = "../../../dataset/training-sets/face-eval";
 
     // directory where trained cascade configs will be saved
     const char *config_directory = "./config";

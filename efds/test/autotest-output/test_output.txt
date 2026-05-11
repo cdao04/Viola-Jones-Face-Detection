@@ -1,5 +1,5 @@
 Tests started on:
-Mon 11 May 2026 01:10:04 PM EDT
+Mon 11 May 2026 06:35:02 PM EDT
 -----------------------------------------------------
 Test result for:
 /homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/test01
@@ -14,93 +14,63 @@ Error comparison result for:
 /homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/test02
 -----------------------------------------------------
 Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM10_large
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM10_face
 -----------------------------------------------------
 Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM10_large
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM10_face
 -----------------------------------------------------
 Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM10_medium
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM10_nonface
 -----------------------------------------------------
 Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM10_medium
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM10_nonface
 -----------------------------------------------------
 Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM10_small
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_face
 -----------------------------------------------------
 Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM10_small
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_face
 -----------------------------------------------------
 Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_large
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_nonface
 -----------------------------------------------------
 Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_large
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_nonface
 -----------------------------------------------------
 Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_medium
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_face
 -----------------------------------------------------
 Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_medium
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_face
 -----------------------------------------------------
 Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_small
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_nonface
 -----------------------------------------------------
 Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_small
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_nonface
 -----------------------------------------------------
 Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_large
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_face
 -----------------------------------------------------
 Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_large
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_face
 -----------------------------------------------------
 Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_medium
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_nonface
 -----------------------------------------------------
 Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_medium
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_nonface
 -----------------------------------------------------
 Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_small
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_face
 -----------------------------------------------------
 Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_small
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_face
 -----------------------------------------------------
 Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_large
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_nonface
 -----------------------------------------------------
 Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_large
------------------------------------------------------
-Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_medium
------------------------------------------------------
-Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_medium
------------------------------------------------------
-Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_small
------------------------------------------------------
-Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_small
------------------------------------------------------
-Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_large
------------------------------------------------------
-Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_large
------------------------------------------------------
-Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_medium
------------------------------------------------------
-Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_medium
------------------------------------------------------
-Test result for:
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_small
------------------------------------------------------
-Error comparison result for: 
-/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_small
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_nonface
 Tests completed on:
-Mon 11 May 2026 01:10:12 PM EDT
+Mon 11 May 2026 06:35:08 PM EDT
