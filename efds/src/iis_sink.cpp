@@ -43,7 +43,6 @@ void iis_sink::invoke() {
                 break;
             }
 			
-			// printf("SEGFAULT CHECK !! 2\n");
             // free IIS token
             delete[] iis->subwindow->data;
             delete iis->subwindow;

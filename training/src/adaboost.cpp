@@ -11,12 +11,6 @@ int adaboost(std::vector<Sample>& samples,
     // 1. Precompute integral images for all samples
     int num_samples = samples.size();
     // Assume IMG_WIDTH and IMG_HEIGHT are defined globally or via macro
-    #ifndef IMG_WIDTH
-    #define IMG_WIDTH 24
-    #endif
-    #ifndef IMG_HEIGHT
-    #define IMG_HEIGHT 24
-    #endif
     std::vector<std::vector<int>> integral_images(num_samples, std::vector<int>(IMG_WIDTH * IMG_HEIGHT));
     for (int i = 0; i < num_samples; ++i) {
         integral_image(samples[i].pixels, integral_images[i].data());

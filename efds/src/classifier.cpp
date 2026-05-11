@@ -11,6 +11,7 @@ classifier::classifier(
 		c_continue = c_continue_in;
 		c_abort = c_abort_in;
 		fileset = fileset_in;
+		current_iis = nullptr;
 }
 
 bool classifier::enable() {
@@ -76,10 +77,8 @@ void classifier::invoke() {
 
 			// Decide where to move
 			if (weighted_sum >= decision_threshold) {	
-				printf("%f >= %f, Classifier decision: this is a face\n", weighted_sum, decision_threshold);
 				mode = CLASSIFIER_TRUE;
 			} else {
-				printf("%f < %f, Classifier decision: this is not a face\n", weighted_sum, decision_threshold);
 				mode = CLASSIFIER_FALSE;
 			}
 			break;
@@ -99,7 +98,6 @@ void classifier::invoke() {
 
 		default: {
 			mode = CLASSIFIER_CONFIGURE;
-			mode = CLASSIFIER_READ;
 			break;
 		}		
 	}
