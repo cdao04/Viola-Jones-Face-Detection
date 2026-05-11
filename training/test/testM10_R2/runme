@@ -29,4 +29,4 @@
 # Usage: runme [no arguments]
 
 # [FIXME: complete this script, this is just a template]
-../test_driver 10 > out.txt
+../test_driver.exe 10 > out.txt
