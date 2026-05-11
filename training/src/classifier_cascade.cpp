@@ -128,33 +128,6 @@ double build_strong_classifier(const vector<WeakClassifier>& weak_classifiers,
          << "  detection="  << (double)tp_final / num_pos
          << "  FP rate="    << chosen_fp_rate << endl;
 
-
-	//debug prints
-	
-// add prints here
-cout << "  decision_threshold: " << chosen_threshold << endl;
-cout << "  alpha_sum (weight_sum): " << alpha_sum << endl;
-cout << "  default AdaBoost threshold (0.5 * alpha_sum): " << 0.5 * alpha_sum << endl;
-
-// score distribution
-vector<double> face_scores, nonface_scores;
-for (int i = 0; i < n; i++) {
-    if (validation_samples[i].label == 1) face_scores.push_back(scores[i]);
-    else nonface_scores.push_back(scores[i]);
-}
-sort(face_scores.begin(), face_scores.end());
-sort(nonface_scores.begin(), nonface_scores.end());
-
-cout << "  face scores    - min: " << face_scores.front()
-     << " max: " << face_scores.back()
-     << " median: " << face_scores[face_scores.size()/2] << endl;
-cout << "  nonface scores - min: " << nonface_scores.front()
-     << " max: " << nonface_scores.back()
-     << " median: " << nonface_scores[nonface_scores.size()/2] << endl;
-cout << "  num_pos: " << num_pos << " num_neg: " << num_neg << endl;
-
-
-
     return chosen_fp_rate;
 }
 

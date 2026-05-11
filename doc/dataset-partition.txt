@@ -1,0 +1,35 @@
+ENEE 408M - Team 6 Dataset Partition Description
+
+The MIT CBCL dataset is organized under training/data/project-dataset/
+and is partitioned into two top-level subsets: training and testing.
+Validation samples used during cascade threshold tuning are from the 
+same training samples that AdaBoost operates on.
+
+Before use by the training module, images are converted to single-channel
+(grayscale) STIF format using:
+
+  enee408mim2txt <filename> grayscale
+
+The converted STIF files are stored in:
+  training/data/project-dataset/training/face-txt/
+  training/data/project-dataset/training/non-face-txt/
+
+  training: face:     1944 samples
+  training: non-face: 3639 samples
+  testing:  face:     485 samples
+  testing:  non-face: 909 samples
+  
+  6976 samples total
+
+--- ls training/data/project-dataset/ ---
+README.txt
+testing
+training
+
+--- ls training/data/project-dataset/training/ ---
+face:       (1944 face images:     0001.png - 1944.png)
+non-face:   (3639 non-face images: 0001.png - 3639.png)
+
+--- ls training/data/project-dataset/testing/ ---
+face:       (485 face images:     0001.png - 0485.png)
+non-face:   (909 non-face images: 0001.png - 0909.png)
