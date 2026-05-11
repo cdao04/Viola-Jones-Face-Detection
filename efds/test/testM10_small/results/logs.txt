@@ -1,0 +1,57 @@
+Loaded 50 samples
+Running EFDS with 1 stage(s)...
+4.686103 >= 2.815147, Classifier decision: this is a face
+3.101818 >= 2.815147, Classifier decision: this is a face
+4.047340 >= 2.815147, Classifier decision: this is a face
+4.047340 >= 2.815147, Classifier decision: this is a face
+1.999124 < 2.815147, Classifier decision: this is not a face
+3.098813 >= 2.815147, Classifier decision: this is a face
+3.098813 >= 2.815147, Classifier decision: this is a face
+4.091862 >= 2.815147, Classifier decision: this is a face
+4.080600 >= 2.815147, Classifier decision: this is a face
+5.122563 >= 2.815147, Classifier decision: this is a face
+5.122563 >= 2.815147, Classifier decision: this is a face
+4.553420 >= 2.815147, Classifier decision: this is a face
+3.668588 >= 2.815147, Classifier decision: this is a face
+3.560371 >= 2.815147, Classifier decision: this is a face
+4.090327 >= 2.815147, Classifier decision: this is a face
+3.441205 >= 2.815147, Classifier decision: this is a face
+4.541526 >= 2.815147, Classifier decision: this is a face
+4.541526 >= 2.815147, Classifier decision: this is a face
+4.022242 >= 2.815147, Classifier decision: this is a face
+4.116960 >= 2.815147, Classifier decision: this is a face
+4.661005 >= 2.815147, Classifier decision: this is a face
+4.649743 >= 2.815147, Classifier decision: this is a face
+4.141408 >= 2.815147, Classifier decision: this is a face
+3.087551 >= 2.815147, Classifier decision: this is a face
+3.087551 >= 2.815147, Classifier decision: this is a face
+1.111583 < 2.815147, Classifier decision: this is not a face
+2.177196 < 2.815147, Classifier decision: this is not a face
+3.629401 >= 2.815147, Classifier decision: this is a face
+3.574520 >= 2.815147, Classifier decision: this is a face
+1.207906 < 2.815147, Classifier decision: this is not a face
+0.436460 < 2.815147, Classifier decision: this is not a face
+1.099571 < 2.815147, Classifier decision: this is not a face
+1.207906 < 2.815147, Classifier decision: this is not a face
+1.493794 < 2.815147, Classifier decision: this is not a face
+3.333620 >= 2.815147, Classifier decision: this is a face
+2.011856 < 2.815147, Classifier decision: this is not a face
+1.030701 < 2.815147, Classifier decision: this is not a face
+1.669464 < 2.815147, Classifier decision: this is not a face
+3.113712 >= 2.815147, Classifier decision: this is a face
+2.650619 < 2.815147, Classifier decision: this is not a face
+2.600470 < 2.815147, Classifier decision: this is not a face
+1.099571 < 2.815147, Classifier decision: this is not a face
+1.550298 < 2.815147, Classifier decision: this is not a face
+1.100321 < 2.815147, Classifier decision: this is not a face
+2.486211 < 2.815147, Classifier decision: this is not a face
+2.662513 < 2.815147, Classifier decision: this is not a face
+3.181047 >= 2.815147, Classifier decision: this is a face
+1.020342 < 2.815147, Classifier decision: this is not a face
+1.984403 < 2.815147, Classifier decision: this is not a face
+2.770570 < 2.815147, Classifier decision: this is not a face
+delete efds_graph
+Done.
+Accepted images written to: ./results/accepted.txt
+Rejected images written to: ./results/rejected_stage_[i].txt
+Combined F/NF results written to: results.txt

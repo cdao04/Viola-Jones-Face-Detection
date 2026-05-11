@@ -4,6 +4,7 @@
 #include <sstream>
 #include <fstream>
 #include <map>
+#include <algorithm>
 #include <dirent.h>
 #include <sys/stat.h>
 #include "efds_graph.h"
@@ -56,18 +57,30 @@ static int load_samples(const string& directory, vector<Sample>& samples) {
         return -1;
     }
 
-    int count = 0;
+    vector<string> file_list;
     struct dirent *entry;
     while ((entry = readdir(dir)) != nullptr) {
-        if (entry->d_type != DT_REG) continue;
-
         string name(entry->d_name);
+        if (name == "." || name == "..") continue;
         if (name.size() < 4 || name.substr(name.size() - 4) != ".txt") continue;
 
         string filepath = directory + "/" + name;
-        Sample sample;
-        sample.label = -1;  // At this point label is unknown, so set to -1
 
+		// use stat to check if regular file (DT_REG does not work locally)
+        struct stat entry_st;
+        if (stat(filepath.c_str(), &entry_st) != 0 || !S_ISREG(entry_st.st_mode)) continue;
+
+        file_list.push_back(filepath);
+    }
+    closedir(dir);
+
+    // sort for consistent ordering
+    sort(file_list.begin(), file_list.end());
+
+    int count = 0;
+    for (const auto& filepath : file_list) {
+        Sample sample;
+        sample.label = -1;
         if (load_sample(filepath, sample)) {
             samples.push_back(sample);
             count++;
@@ -76,8 +89,7 @@ static int load_samples(const string& directory, vector<Sample>& samples) {
         }
     }
 
-    closedir(dir);
-    return count;
+	return count;
 }
 
 int main(int argc, char **argv) {

@@ -1,0 +1,207 @@
+Loaded 200 samples
+Running EFDS with 1 stage(s)...
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+1.519332 < 1.631804, Classifier decision: this is not a face
+1.519332 < 1.631804, Classifier decision: this is not a face
+1.076160 < 1.631804, Classifier decision: this is not a face
+1.753150 >= 1.631804, Classifier decision: this is a face
+1.715895 >= 1.631804, Classifier decision: this is a face
+3.263608 >= 1.631804, Classifier decision: this is a face
+2.692710 >= 1.631804, Classifier decision: this is a face
+3.263608 >= 1.631804, Classifier decision: this is a face
+2.692710 >= 1.631804, Classifier decision: this is a face
+2.692710 >= 1.631804, Classifier decision: this is a face
+1.753150 >= 1.631804, Classifier decision: this is a face
+1.715895 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+1.519332 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+1.519332 < 1.631804, Classifier decision: this is not a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.692710 >= 1.631804, Classifier decision: this is a face
+2.692710 >= 1.631804, Classifier decision: this is a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+1.715895 >= 1.631804, Classifier decision: this is a face
+3.263608 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+3.263608 >= 1.631804, Classifier decision: this is a face
+3.263608 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.692710 >= 1.631804, Classifier decision: this is a face
+3.263608 >= 1.631804, Classifier decision: this is a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.090230 >= 1.631804, Classifier decision: this is a face
+2.090230 >= 1.631804, Classifier decision: this is a face
+3.263608 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.090230 >= 1.631804, Classifier decision: this is a face
+2.090230 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.692710 >= 1.631804, Classifier decision: this is a face
+2.692710 >= 1.631804, Classifier decision: this is a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.090230 >= 1.631804, Classifier decision: this is a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.187448 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.090230 >= 1.631804, Classifier decision: this is a face
+3.263608 >= 1.631804, Classifier decision: this is a face
+2.090230 >= 1.631804, Classifier decision: this is a face
+1.519332 < 1.631804, Classifier decision: this is not a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+3.263608 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+3.263608 >= 1.631804, Classifier decision: this is a face
+2.187448 >= 1.631804, Classifier decision: this is a face
+2.187448 >= 1.631804, Classifier decision: this is a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+1.647058 >= 1.631804, Classifier decision: this is a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.187448 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+1.753150 >= 1.631804, Classifier decision: this is a face
+3.263608 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+0.639735 < 1.631804, Classifier decision: this is not a face
+0.639735 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.090230 >= 1.631804, Classifier decision: this is a face
+0.639735 < 1.631804, Classifier decision: this is not a face
+0.000000 < 1.631804, Classifier decision: this is not a face
+0.542517 < 1.631804, Classifier decision: this is not a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+0.000000 < 1.631804, Classifier decision: this is not a face
+1.519332 < 1.631804, Classifier decision: this is not a face
+1.510458 < 1.631804, Classifier decision: this is not a face
+0.000000 < 1.631804, Classifier decision: this is not a face
+1.210633 < 1.631804, Classifier decision: this is not a face
+2.187448 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+0.542517 < 1.631804, Classifier decision: this is not a face
+0.976815 < 1.631804, Classifier decision: this is not a face
+0.639735 < 1.631804, Classifier decision: this is not a face
+0.976815 < 1.631804, Classifier decision: this is not a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+0.000000 < 1.631804, Classifier decision: this is not a face
+0.976815 < 1.631804, Classifier decision: this is not a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+1.547713 < 1.631804, Classifier decision: this is not a face
+0.639735 < 1.631804, Classifier decision: this is not a face
+1.519332 < 1.631804, Classifier decision: this is not a face
+1.113415 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.187448 >= 1.631804, Classifier decision: this is a face
+1.210633 < 1.631804, Classifier decision: this is not a face
+0.976815 < 1.631804, Classifier decision: this is not a face
+0.639735 < 1.631804, Classifier decision: this is not a face
+1.753150 >= 1.631804, Classifier decision: this is a face
+0.976815 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+1.547713 < 1.631804, Classifier decision: this is not a face
+0.000000 < 1.631804, Classifier decision: this is not a face
+0.976815 < 1.631804, Classifier decision: this is not a face
+0.542517 < 1.631804, Classifier decision: this is not a face
+2.692710 >= 1.631804, Classifier decision: this is a face
+1.210633 < 1.631804, Classifier decision: this is not a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+1.753150 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+1.519332 < 1.631804, Classifier decision: this is not a face
+1.510458 < 1.631804, Classifier decision: this is not a face
+2.692710 >= 1.631804, Classifier decision: this is a face
+0.542517 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+1.113415 < 1.631804, Classifier decision: this is not a face
+1.519332 < 1.631804, Classifier decision: this is not a face
+1.076160 < 1.631804, Classifier decision: this is not a face
+2.187448 >= 1.631804, Classifier decision: this is a face
+2.090230 >= 1.631804, Classifier decision: this is a face
+0.976815 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+0.000000 < 1.631804, Classifier decision: this is not a face
+2.090230 >= 1.631804, Classifier decision: this is a face
+0.976815 < 1.631804, Classifier decision: this is not a face
+2.187448 >= 1.631804, Classifier decision: this is a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+0.639735 < 1.631804, Classifier decision: this is not a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+0.976815 < 1.631804, Classifier decision: this is not a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+1.210633 < 1.631804, Classifier decision: this is not a face
+1.519332 < 1.631804, Classifier decision: this is not a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+1.519332 < 1.631804, Classifier decision: this is not a face
+1.547713 < 1.631804, Classifier decision: this is not a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+2.729965 >= 1.631804, Classifier decision: this is a face
+1.173378 < 1.631804, Classifier decision: this is not a face
+2.090230 >= 1.631804, Classifier decision: this is a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+0.639735 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+1.113415 < 1.631804, Classifier decision: this is not a face
+1.113415 < 1.631804, Classifier decision: this is not a face
+0.000000 < 1.631804, Classifier decision: this is not a face
+0.542517 < 1.631804, Classifier decision: this is not a face
+1.547713 < 1.631804, Classifier decision: this is not a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+0.976815 < 1.631804, Classifier decision: this is not a face
+0.976815 < 1.631804, Classifier decision: this is not a face
+2.150193 >= 1.631804, Classifier decision: this is a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+1.182252 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+0.533643 < 1.631804, Classifier decision: this is not a face
+1.616550 < 1.631804, Classifier decision: this is not a face
+0.639735 < 1.631804, Classifier decision: this is not a face
+0.542517 < 1.631804, Classifier decision: this is not a face
+2.159067 >= 1.631804, Classifier decision: this is a face
+delete efds_graph
+Done.
+Accepted images written to: ./results/accepted.txt
+Rejected images written to: ./results/rejected_stage_[i].txt
+Combined F/NF results written to: results.txt

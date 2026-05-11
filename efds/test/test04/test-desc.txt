@@ -1,4 +1,0 @@
-This test verifies the correctness of the IIS and PTIS data structures. A simpl
-dummy helper function is used to load the image data from a test file to test 
-the IIS token design. The test loads a grayscale image, constructs an IIS token
-using a PTIS pointer and index value, then creates a copy of the token.

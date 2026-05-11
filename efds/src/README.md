@@ -1,2 +1,2 @@
-actor and graph definitions
+Actor and graph definitions for the EFDS system.
 
