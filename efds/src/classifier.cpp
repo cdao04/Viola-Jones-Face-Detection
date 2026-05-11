@@ -44,7 +44,7 @@ void classifier::invoke() {
 		case CLASSIFIER_CONFIGURE: {
 			if (read_config(fileset, weak_classifiers) != 0) {
 				cerr << "classifier: cannot read config file" << endl;
-				mode = CLASSIFIER_FALSE;
+				mode = CLASSIFIER_READ;
 				break;
 			}
 
