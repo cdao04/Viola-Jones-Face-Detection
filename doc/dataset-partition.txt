@@ -1,35 +1,52 @@
-ENEE 408M - Team 6 Dataset Partition Description
+This document describes how the MIT CBCL face dataset was partitioned
+for training, validation, and testing during the development and
+evaluation of our Embedded Face Detection System (EFDS).
 
-The MIT CBCL dataset is organized under training/data/project-dataset/
-and is partitioned into two top-level subsets: training and testing.
-Validation samples used during cascade threshold tuning are from the 
-same training samples that AdaBoost operates on.
+The MIT CBCL face dataset is provided pre-split into two top-level
+partitions under training/data/project-dataset/:
 
-Before use by the training module, images are converted to single-channel
-(grayscale) STIF format using:
+  training/
+    face/       1944  PNG images of 24x24 grayscale face samples
+    non-face/   3639  PNG images of 24x24 grayscale non-face samples
 
-  enee408mim2txt <filename> grayscale
+  testing/
+    face/        485  PNG images of 24x24 grayscale face samples
+    non-face/    909  PNG images of 24x24 grayscale non-face samples
 
-The converted STIF files are stored in:
-  training/data/project-dataset/training/face-txt/
-  training/data/project-dataset/training/non-face-txt/
+Total: 2429 face samples and 4548 non-face samples (6977 images)
 
-  training: face:     1944 samples
-  training: non-face: 3639 samples
-  testing:  face:     485 samples
-  testing:  non-face: 909 samples
-  
-  6976 samples total
 
---- ls training/data/project-dataset/ ---
-README.txt
-testing
-training
+Training (AdaBoost weak classifier selection):
+  Samples are drawn exclusively from the training partition. Three size
+  presets are generated under dataset/training-sets/.
 
---- ls training/data/project-dataset/training/ ---
-face:       (1944 face images:     0001.png - 1944.png)
-non-face:   (3639 non-face images: 0001.png - 3639.png)
+    face-small    (200)   nonface-small    (400)    
+    face-medium   (600)   nonface-medium  (1200)
+    face-full    (1944)   nonface-full    (3639)    
 
---- ls training/data/project-dataset/testing/ ---
-face:       (485 face images:     0001.png - 0485.png)
-non-face:   (909 non-face images: 0001.png - 0909.png)
+Validation (per-stage threshold tuning during cascade training):
+  Single-class samples drawn from the testing partition, exposed under
+  dataset/training-sets/ as:
+
+    face-eval     (485)
+    nonface-eval  (909)
+
+Testing (end-to-end EFDS evaluation):
+  Mixed labelled sets drawn from the testing partition, exposed under
+  dataset/test-sets/ for scoring assembled EFDS configurations:
+
+    test_tiny      5  face  +    5  non-face   =   10
+    test_small    25  face  +   25  non-face   =   50
+    test_medium  100  face  +  100  non-face   =  200
+    test_large   250  face  +  250  non-face   =  500
+    test_full    485  face  +  909  non-face   = 1394
+
+  Each test set ships with a ground_truth.txt mapping each sample index
+  to F or NF, used by scripts/evaluate.sh to compute detection rate,
+  false positive rate, and overall accuracy.
+
+All sample sets above can be regenerated from the source PNG dataset by
+running, from the top-level project directory:
+
+  ./scripts/build-training-sets.sh
+  ./scripts/build-test-sets.sh

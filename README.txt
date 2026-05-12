@@ -37,7 +37,9 @@ DIRECTORY STRUCTURE:
     test/                 Training module test suite (run with dxtest)
     data/                 Dataset directory (not submitted; see below)
   scripts/                Top-level automation and evaluation scripts
-  test-sets/              Pre-built test set directories for evaluation
+  dataset/	              Pre-built sample set directories for evaluation
+	test-sets/			  Sample sets used for testing
+	training-sets/		  Sample sets used for training	
 
 
 All builds are performed from the top-level project directory
@@ -64,7 +66,6 @@ writes classifier configuration files to a config/ directory.
 The training driver uses the MIT CBCL dataset located at:
   training/data/project-dataset/training/face-txt/
   training/data/project-dataset/training/non-face-txt/
-
 
 
 The detect binary takes a cascade config directory and a list of input
