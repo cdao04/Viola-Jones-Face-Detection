@@ -1,35 +1,29 @@
 WEAK_CLASSIFIERS_PER_STAGE: 1
-TRAIN FACES: 973
+TRAIN FACES: 972
 TRAIN NONFACES: 1820
 EVAL FACES: 485
-EVAL NONFACES: 909
+EVAL NONFACES: 485
 FEATURE_COUNT: 4752
-=== Training stage 0 | positives=973  negatives=1820 ===
+=== Training stage 0 | positives=972  negatives=1820 ===
 Round 1/1 | Scanning feature 0 / 4752
 Round 1/1 | Scanning feature 1000 / 4752
 Round 1/1 | Scanning feature 2000 / 4752
 Round 1/1 | Scanning feature 3000 / 4752
 Round 1/1 | Scanning feature 4000 / 4752
-Adaboost round 1 / 1: Error = 0.124158, Alpha = 0.976815
-  Stage 0: threshold=-0.976815  detection=1  FP rate=1
-  decision_threshold: -0.976815
-  alpha_sum (weight_sum): 0.976815
-  default AdaBoost threshold (0.5 * alpha_sum): 0.488408
-  face scores    - min: -0.976815 max: 0.976815 median: 0.976815
-  nonface scores - min: -0.976815 max: 0.976815 median: -0.976815
-  num_pos: 973 num_neg: 1820
+Adaboost round 1 / 1: Error = 0.120384, Alpha = 0.994400
+  Stage 0: threshold=-0.9944  detection=1  FP rate=1
   Overall FP so far: 1 | target: 0.1
 Bootstrapping: 1820 negatives collected for next stage
 STAGES_TRAINED: 1
 
 === TEST RESULTS ===
-TOTAL_SAMPLES: 1394
+TOTAL_SAMPLES: 970
 CORRECT: 485
-ACCURACY: 34.79
-FALSE_POSITIVES: 909
+ACCURACY: 50.00
+FALSE_POSITIVES: 485
 FALSE_NEGATIVES: 0
 DETECTION_RATE: 1.0000
 FALSE_POSITIVE_RATE: 1.0000
-POSITIVE_LATENCY_AVG_MS: 0.0042
-TOTAL_LATENCY_AVG_MS: 0.0042
-N_POSITIVE_DETECTIONS: 1394
+POSITIVE_LATENCY_AVG_MS: 0.0035
+TOTAL_LATENCY_AVG_MS: 0.0035
+N_POSITIVE_DETECTIONS: 970

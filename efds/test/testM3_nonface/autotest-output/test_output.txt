@@ -1,0 +1,10 @@
+Tests started on:
+Mon 11 May 2026 06:16:41 PM EDT
+-----------------------------------------------------
+Test result for:
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_medium
+-----------------------------------------------------
+Error comparison result for: 
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_medium
+Tests completed on:
+Mon 11 May 2026 06:16:42 PM EDT

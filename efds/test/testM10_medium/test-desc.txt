@@ -1,9 +1,0 @@
-This test runs the face detection graph based on parameters generated from a 
-training run where M = 10. It evaluates a medium sample set.
-
-The graph creates a single classifier actor, which is configured based on the 
-cascade.cfg and stage_0.cfg files in the /config subdirectory. Once the image 
-is predicted to be a face or non-face, the file name is written to 
-results/accepted.txt or results/rejected_stage_0.txt.
-
-A list of all decisions are written to the file results.txt.

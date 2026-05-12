@@ -1,5 +1,5 @@
 Tests started on:
-Mon 11 May 2026 12:56:51 PM EDT
+Mon 11 May 2026 01:10:04 PM EDT
 -----------------------------------------------------
 Test result for:
 /homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/test01
@@ -32,6 +32,24 @@ Error comparison result for:
 /homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM10_small
 -----------------------------------------------------
 Test result for:
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_large
+-----------------------------------------------------
+Error comparison result for: 
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_large
+-----------------------------------------------------
+Test result for:
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_medium
+-----------------------------------------------------
+Error comparison result for: 
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_medium
+-----------------------------------------------------
+Test result for:
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_small
+-----------------------------------------------------
+Error comparison result for: 
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM20_small
+-----------------------------------------------------
+Test result for:
 /homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_large
 -----------------------------------------------------
 Error comparison result for: 
@@ -48,6 +66,24 @@ Test result for:
 -----------------------------------------------------
 Error comparison result for: 
 /homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM3_small
+-----------------------------------------------------
+Test result for:
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_large
+-----------------------------------------------------
+Error comparison result for: 
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_large
+-----------------------------------------------------
+Test result for:
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_medium
+-----------------------------------------------------
+Error comparison result for: 
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_medium
+-----------------------------------------------------
+Test result for:
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_small
+-----------------------------------------------------
+Error comparison result for: 
+/homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM40_small
 -----------------------------------------------------
 Test result for:
 /homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_large
@@ -67,4 +103,4 @@ Test result for:
 Error comparison result for: 
 /homes/n/s/nsamad1/home/enee408m/proj/team6/efds/test/testM5_small
 Tests completed on:
-Mon 11 May 2026 12:56:56 PM EDT
+Mon 11 May 2026 01:10:12 PM EDT

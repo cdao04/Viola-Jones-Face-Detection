@@ -98,3 +98,4 @@ The specific partitioning used in experiments is documented in:
 The dataset is the MIT CBCL face dataset, located at:
   training/data/project-dataset/
 
+>>>>>>> 436a8c99076ba38918fba3b688920d6f25be981a
